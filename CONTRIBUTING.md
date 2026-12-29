@@ -29,6 +29,8 @@ npm start
 
 ## 开一个 PR
 
+[如何核对一次改动](docs/verification.md)提供了一个弱网重试的验收示例、按模块选择测试的方法，以及在 GitHub 上核对结果的步骤。
+
 1. 从最新 `main` 建短期分支，尽量让一个改动对应一个用户问题。修复时先写能复现故障的测试，再提交修复。架构分层和需要保持的约束见[架构说明](docs/architecture.md)。
 2. 涉及界面时至少核对紧凑桌面和常用手机宽度，覆盖键盘、空状态、错误恢复和确认操作。只上传经过检查的示例截图。变更色卡请注明来源、许可、上游版本及重复处理规则。
 3. 执行 `npm run format`、`npm test` 和相关 UI 场景。检查 `git diff --cached`，在暂存后运行 `npm run check:public`。如引入随应用发布的依赖，运行 `node scripts/dependency-notices.mjs` 后核对许可变化。
