@@ -13,7 +13,10 @@ isolatedWindow(
       out = path.join(folder, '副本.3mf');
     buildColoredThreeMf(model, { mixed: true });
     await nav('配色');
-    await p.evaluate(() => {
+    const supported = await p.evaluate(() => {
+      const probe = document.createElement('canvas').getContext('webgl2');
+      const supported = Boolean(probe && !probe.isContextLost());
+      probe?.getExtension('WEBGL_lose_context')?.loseContext();
       const get = HTMLCanvasElement.prototype.getContext;
       window.restoreGraphics = () => {
         HTMLCanvasElement.prototype.getContext = get;
@@ -21,6 +24,7 @@ isolatedWindow(
       HTMLCanvasElement.prototype.getContext = function (type, ...args) {
         return /webgl/i.test(type) ? null : get.call(this, type, ...args);
       };
+      return supported;
     });
     await queueOpenDialog(app, [model]);
     await btn('打开 .3mf 模型').click();
@@ -31,14 +35,35 @@ isolatedWindow(
       .waitFor();
     await p.getByText('PETG →').waitFor();
     assert.ok(await btn('导出 .3mf').isEnabled());
+    const checkFlatImage = async () => {
+      const image = p.getByLabel('模型配色二维预览');
+      await image.waitFor();
+      await p.waitForFunction(() => {
+        const el = document.querySelector('canvas[aria-label="模型配色二维预览"]');
+        if (!el) return false;
+        const ctx = el.getContext('2d');
+        const pixels = ctx.getImageData(0, 0, el.width, el.height).data;
+        let painted = 0;
+        for (let i = 3; i < pixels.length; i += 4) if (pixels[i] && ++painted > 1000) return true;
+        return false;
+      });
+    };
+    await checkFlatImage();
     await shot('01-fallback');
     await p.evaluate(() => window.restoreGraphics());
     await btn('重试三维预览').click();
-    const webgl = p.locator('main canvas:not([aria-label])').first();
-    await webgl.waitFor();
-    await shot('02-retry');
-    await webgl.evaluate((el) => el.dispatchEvent(new Event('webglcontextlost', { cancelable: true })));
+    if (supported) {
+      const webgl = p.locator('main canvas:not([aria-label])').first();
+      await webgl.waitFor();
+      await shot('02-retry');
+      await webgl.evaluate((el) => el.dispatchEvent(new Event('webglcontextlost', { cancelable: true })));
+    } else {
+      await btn('重试三维预览').waitFor();
+      await shot('02-retry-flat');
+      console.log('WebGL2 unavailable on this host. Checking a second rendered 2D preview after retry.');
+    }
     await btn('重试三维预览').waitFor();
+    await checkFlatImage();
     await btn('移除这个颜色').first().click();
     await p.getByLabel('颜色色值').fill('#331122');
     await btn('加颜色').click();
@@ -60,7 +85,10 @@ isolatedWindow(
     assert.deepEqual({ ...next, filament_colour: old.filament_colour }, old);
     await nav('库存');
     assert.ok(fs.statSync(out).size > 0);
-    console.log('PALETTE PASS: mixed, shortage, unavailable GPU, retry, loss, immutable slots, colors only');
+    console.log(
+      'PALETTE PASS: mixed, shortage, retry, immutable slots, colors only.',
+      supported ? 'WebGL2 restored and lost.' : '2D only.',
+    );
   },
   (db) => {
     for (const [material, colorName, colorHex] of [

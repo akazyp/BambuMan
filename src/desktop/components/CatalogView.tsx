@@ -359,7 +359,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 {materials.map(({ m, n }) => (
                   <Chip key={m} active={material === m} onClick={() => changeFilter({ material: m })}>
                     {materialLabel(m)}
-                    <span className="num text-faint max-[1120px]:hidden">{n}</span>
+                    <span className="num max-[1120px]:hidden">{n}</span>
                   </Chip>
                 ))}
               </div>

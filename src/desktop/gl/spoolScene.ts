@@ -174,6 +174,10 @@ export class SpoolScene {
     };
     this.canvas.addEventListener('webglcontextlost', lost);
     this.canvas.addEventListener('webglcontextrestored', restored);
+    this.offs.push(() => {
+      this.canvas.removeEventListener('webglcontextlost', lost);
+      this.canvas.removeEventListener('webglcontextrestored', restored);
+    });
   }
 
   dispose(): void {

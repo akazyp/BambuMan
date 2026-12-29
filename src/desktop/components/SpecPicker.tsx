@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
-import { colorDistanceLab, colorSimilarityPct } from '@shared/colorUtils';
+import { colorDistanceLab, colorDistanceHint, colorDistanceLabel } from '@shared/colorUtils';
 import type { Brand, FilamentSpec } from '@shared/types';
 import {
   MATERIAL_OPTIONS,
@@ -208,8 +208,8 @@ export const SpecPicker: React.FC<SpecPickerProps> = ({
             <span className="shrink-0 text-dim">{shown.diameterMm ?? 1.75} mm</span>
             {shown.colorCode && <span className="font-mono text-dim">{shown.colorCode}</span>}
             {similarTo && (
-              <span className="num ml-auto text-dim">
-                接近 {colorSimilarityPct(similarTo, shown.colorHex)}%
+              <span className="num ml-auto text-dim" title={colorDistanceHint}>
+                {colorDistanceLabel(colorDistanceLab(similarTo, shown.colorHex))}
               </span>
             )}
           </>
