@@ -33,16 +33,24 @@ export function logError(where: string, err: unknown): void {
   console.error('[' + where + ']', detail);
   if (!logFile) return;
   try {
-    if (fs.existsSync(logFile)) {
-      const st = fs.lstatSync(logFile);
-      if (!st.isFile()) return;
-      if (st.mode & 0o077) fs.chmodSync(logFile, 0o600);
-      if (st.size > MAX_BYTES) fs.renameSync(logFile, path.join(path.dirname(logFile), 'app.old.log'));
+    const { O_CREAT, O_WRONLY, O_APPEND, O_NOFOLLOW, O_NONBLOCK } = fs.constants;
+    const open = () => fs.openSync(logFile, O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW | O_NONBLOCK, 0o600);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const fd = open();
+      try {
+        const info = fs.fstatSync(fd);
+        if (!info.isFile() || info.nlink !== 1) return;
+        if (info.mode & 0o077) fs.fchmodSync(fd, 0o600);
+        if (!attempt && info.size > MAX_BYTES) {
+          fs.renameSync(logFile, path.join(path.dirname(logFile), 'app.old.log'));
+          continue;
+        }
+        fs.writeFileSync(fd, new Date().toISOString() + ' [' + where + '] ' + detail + '\n', 'utf8');
+        return;
+      } finally {
+        fs.closeSync(fd);
+      }
     }
-    fs.appendFileSync(logFile, new Date().toISOString() + ' [' + where + '] ' + detail + '\n', {
-      encoding: 'utf8',
-      mode: 0o600,
-    });
   } catch {
     // 日志写不进去不影响使用
   }

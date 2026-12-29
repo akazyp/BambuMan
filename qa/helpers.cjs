@@ -1,6 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const { readTextRecord } = require('../electron/fileAccess.ts');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -412,13 +413,9 @@ async function verifyRuntimeIsolation(electronApp, page, expectedUserDataDir, ex
  * 返回用于比对的结构化基线（绝不对外打印其明文内容）。
  */
 function prepareCopyUserData(sourceFilePath, targetUserDataDir) {
-  assert.ok(fs.existsSync(sourceFilePath), 'QA_COPY 指向的数据文件不存在');
-  const stat = fs.statSync(sourceFilePath);
-  assert.ok(stat.isFile(), 'QA_COPY 必须指向单个文件');
-
   let raw;
   try {
-    raw = JSON.parse(fs.readFileSync(sourceFilePath, 'utf-8'));
+    raw = JSON.parse(readTextRecord(sourceFilePath, 64 * 1024 * 1024, 'QA_COPY 文件过大或无效').text);
   } catch {
     throw new Error('QA_COPY 文件无法解析为合法结构');
   }
@@ -498,10 +495,10 @@ function compareCopyState(baseline, appState, userDataDir) {
   const damagedFiles = fs.readdirSync(userDataDir).filter((f) => f.startsWith('user-data.damaged-'));
   assert.equal(damagedFiles.length, 0, '副本加载过程触发了数据损坏改名');
   const userDataPath = path.join(userDataDir, 'user-data.json');
-  assert.ok(fs.existsSync(userDataPath), '应用启动后未生成 user-data.json');
-  const fileMode = fs.statSync(userDataPath).mode & 0o077;
+  const record = readTextRecord(userDataPath, 64 * 1024 * 1024, '用户数据文件无效');
+  const fileMode = record.mode & 0o077;
   assert.equal(fileMode, 0, 'user-data.json 权限应仅限当前用户可读写 (0600)');
-  const persisted = JSON.parse(fs.readFileSync(userDataPath, 'utf-8'));
+  const persisted = JSON.parse(record.text);
   assert.equal(persisted.schemaVersion, 2, '磁盘用户数据 schemaVersion 应为 2');
   assert.equal(persisted.specs, undefined, '内置目录不应写入 user-data.json');
   assert.equal(Boolean(persisted.settings?.printer), false, '磁盘数据中的打印机配置必须保持移除');

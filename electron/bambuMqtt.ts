@@ -202,6 +202,8 @@ export interface BambuPrinterServiceOptions {
   db: InventoryDB;
   port?: number;
   ftpsPort?: number;
+  /** 供回环集成测试注入临时证书，不从设备配置、IPC 或环境变量读取。 */
+  loopbackCa?: Buffer;
   autoReconnect?: boolean;
   onLog?: (level: 'info' | 'warn' | 'error', msg: string) => void;
   onEvent: (event: DesktopEvent) => void;
@@ -213,6 +215,7 @@ export class BambuPrinterService {
   private readonly db: InventoryDB;
   private readonly defaultPort: number;
   private readonly ftpsPort: number;
+  private readonly loopbackCa?: Buffer;
   private readonly autoReconnect: boolean;
   private readonly onLog?: (level: 'info' | 'warn' | 'error', msg: string) => void;
   private readonly onEvent: (event: DesktopEvent) => void;
@@ -267,6 +270,7 @@ export class BambuPrinterService {
     this.readSlice = options.readSlice ?? fetchSliceInfoFromPrinterFtps;
     this.defaultPort = options.port ?? 8883;
     this.ftpsPort = options.ftpsPort ?? 990;
+    this.loopbackCa = options.loopbackCa;
     this.autoReconnect = options.autoReconnect ?? false;
     this.onLog = options.onLog;
     this.onEvent = options.onEvent;
@@ -373,7 +377,7 @@ export class BambuPrinterService {
     const moved = targetIp !== trimmedConfig.ip;
     let secure: tls.ConnectionOptions;
     try {
-      secure = printerTls(targetIp, trimmedConfig.serial, targetPort !== 8883);
+      secure = printerTls(targetIp, trimmedConfig.serial, targetPort !== 8883 ? this.loopbackCa : undefined);
       if (!options?.skipPersistConfig) this.currentConfig = this.db.preparePrinter(trimmedConfig, identity);
     } catch (e) {
       return this.rejectIdentity(userGuide(e, 'printer'));
@@ -1123,6 +1127,7 @@ export class BambuPrinterService {
         accessCode: this.currentConfig.accessCode,
         serial: this.currentConfig.serial,
         port: this.ftpsPort,
+        loopbackCa: this.loopbackCa,
         gcodeFile,
         subtaskName: taskName,
       });

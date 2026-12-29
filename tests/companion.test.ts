@@ -215,8 +215,9 @@ test('手机服务只发布移动入口及其依赖，拒绝旧会话、网址�
   assert.match(first.certificateFingerprint!, /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/);
   assert.equal(new URL(first.url).search, '');
   assert.ok(new URL(first.url).hash);
+  const ca = fs.readFileSync(path.join(dir, 'tls', 'cert.pem'));
   const waiting = new WebSocket('wss://127.0.0.1:' + first.port + '/ws', {
-    rejectUnauthorized: false,
+    ca,
     origin: 'https://127.0.0.1:' + first.port,
   });
   await once(waiting, 'open');
@@ -231,11 +232,13 @@ test('手机服务只发布移动入口及其依赖，拒绝旧会话、网址�
       const req = https.get(
         {
           hostname: '127.0.0.1',
+          // Keep TLS identity independent from the intentionally invalid HTTP Host below.
+          servername: 'localhost',
           port: status.port,
           path: target,
           headers,
           agent: false,
-          rejectUnauthorized: false,
+          ca,
         },
         (res) => {
           res.resume();

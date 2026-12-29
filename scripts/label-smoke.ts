@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import http from 'node:http';
+import type { IncomingMessage } from 'node:http';
 import https from 'node:https';
 import os from 'node:os';
 import path from 'node:path';
@@ -70,6 +70,8 @@ export async function runLabelSmoke(): Promise<void> {
     const status = await server.start('127.0.0.1');
     assert.equal(status.running, true, '[setup] CompanionServer failed to start');
 
+    assert.equal(status.protocol, 'https');
+    const ca = fs.readFileSync(path.join(tmpRoot, 'tls', 'cert.pem'));
     const postJson = <T>(pathname: string, payload: unknown): Promise<{ statusCode: number; body: T }> =>
       new Promise((resolve, reject) => {
         const bodyStr = JSON.stringify(payload);
@@ -81,7 +83,7 @@ export async function runLabelSmoke(): Promise<void> {
           'x-bambu-epoch': db.scanEpoch,
           'x-operation-id': randomUUID(),
         };
-        const onRes = (res: http.IncomingMessage) => {
+        const onRes = (res: IncomingMessage) => {
           const chunks: Buffer[] = [];
           res.on('data', (c: Buffer) => chunks.push(c));
           res.on('end', () => {
@@ -97,10 +99,7 @@ export async function runLabelSmoke(): Promise<void> {
             }
           });
         };
-        const req =
-          status.protocol === 'https'
-            ? https.request(url, { method: 'POST', rejectUnauthorized: false, headers }, onRes)
-            : http.request(url, { method: 'POST', headers }, onRes);
+        const req = https.request(url, { method: 'POST', ca, agent: false, headers }, onRes);
         req.on('error', reject);
         req.write(bodyStr);
         req.end();

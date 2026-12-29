@@ -1,6 +1,7 @@
 import { parseSliceInfoWeights } from './sliceWeights';
 export { parseSliceInfoWeights } from './sliceWeights';
 import { extractModel, writeAndVerifyModel } from './modelArchive';
+import { editOptionalPart } from './fileAccess';
 import { primaryModel } from './modelPackage';
 import { validDiameter } from '../src/shared/diameter';
 import { isDeepStrictEqual } from 'node:util';
@@ -1118,8 +1119,8 @@ function recolorProject(dir: string, changes: Map<number, Change>) {
   }
   fs.writeFileSync(config, JSON.stringify(proj, null, 4), 'utf8');
   const slice = path.join(dir, 'Metadata', 'slice_info.config');
-  if (fs.existsSync(slice)) {
-    const xml = fs.readFileSync(slice, 'utf8').replace(/<filament\b[^>]*>/gi, (tag: string) => {
+  editOptionalPart(slice, 16 * 1024 * 1024, (xml) =>
+    xml.replace(/<filament\b[^>]*>/gi, (tag: string) => {
       const id = tag.match(/\sid\s*=\s*["'](\d+)["']/i);
       const change = id && changes.get(Number(id[1]) - 1);
       if (!change) return tag;
@@ -1127,9 +1128,8 @@ function recolorProject(dir: string, changes: Map<number, Change>) {
         /(\scolor\s*=\s*["'])(#?[\da-f]{6}(?:[\da-f]{2})?)(["'])/i,
         (_, pre, hex, post) => pre + replaceRgb(hex, change.hex) + post,
       );
-    });
-    fs.writeFileSync(slice, xml, 'utf8');
-  }
+    }),
+  );
   return proj;
 }
 

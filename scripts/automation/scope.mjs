@@ -34,10 +34,30 @@ const areas = [
   ],
 ];
 
+// Read visible fragments once. A template comment can span lines or be left open.
+// Separate the fragments so text across a comment never becomes a synthetic heading.
+function withoutComments(body) {
+  const parts = [];
+  let offset = 0;
+  while (offset < body.length) {
+    const start = body.indexOf('<!--', offset);
+    if (start < 0) {
+      parts.push(body.slice(offset));
+      break;
+    }
+    parts.push(body.slice(offset, start));
+    const end = body.indexOf('-->', start + 4);
+    if (end < 0) break;
+    if (body.slice(start, end).includes('\n')) parts.push('\n');
+    offset = end + 3;
+  }
+  return parts.join(' ');
+}
+
 function sections(body) {
   const parts = new Map();
   let key;
-  for (const raw of (body ?? '').replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
+  for (const raw of withoutComments(body ?? '').split(/\r?\n/)) {
     const line = raw.trim();
     if (/^#{1,6}\s/.test(line)) {
       key = line

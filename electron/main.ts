@@ -29,6 +29,7 @@ import { CompanionServer } from './companionServer';
 import { inventoryCsv } from '../src/shared/inventoryList';
 import { InventoryDB } from './db';
 import { atomicWrite as writeFileAtomic } from './inventoryStore';
+import { readTextRecord } from './fileAccess';
 import { MAX_IMPORT_BYTES } from './restore';
 import { initLog, logError } from './log';
 import { installMenu } from './menu';
@@ -411,10 +412,11 @@ function registerIpcHandlers(): void {
         return { ok: false, cancelled: true };
       }
       const file = res.filePaths[0];
-      const stat = fs.statSync(file);
-      if (!stat.isFile() || stat.size > MAX_IMPORT_BYTES)
-        throw new Error('请选择不超过 64 MB 的备份或色卡包文件');
-      const content = fs.readFileSync(file, 'utf-8');
+      const { text: content } = readTextRecord(
+        file,
+        MAX_IMPORT_BYTES,
+        '请选择不超过 64 MB 的备份或色卡包文件',
+      );
       if (mode === 'merge_catalog') {
         const preview = database.prepareCatalog(content);
         if (!preview.addedBrands && !preview.addedSpecs) return preview.apply();
