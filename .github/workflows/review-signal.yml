@@ -1,5 +1,9 @@
 name: Review signal
 on:
+  # Run without repository permissions. A separate workflow on main queries GitHub for live state.
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft, labeled, unlabeled, edited]
   pull_request_review:
     types: [submitted, edited, dismissed]
   pull_request_review_comment:

@@ -215,8 +215,9 @@ test('手机服务只发布移动入口及其依赖，拒绝旧会话、网址�
   assert.match(first.certificateFingerprint!, /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/);
   assert.equal(new URL(first.url).search, '');
   assert.ok(new URL(first.url).hash);
+  const ca = fs.readFileSync(path.join(dir, 'tls', 'cert.pem'));
   const waiting = new WebSocket('wss://127.0.0.1:' + first.port + '/ws', {
-    rejectUnauthorized: false,
+    ca,
     origin: 'https://127.0.0.1:' + first.port,
   });
   await once(waiting, 'open');
@@ -226,16 +227,24 @@ test('手机服务只发布移动入口及其依赖，拒绝旧会话、网址�
   assert.equal((await closed)[0], 4001);
   assert.equal(server.getStatus().certificateFingerprint, undefined);
   const status = await server.start('127.0.0.1');
-  const request = (target: string, headers: Record<string, string> = {}) =>
+  // This trust store belongs only to this temporary server. A client without it must fail.
+  const localAgent = new https.Agent({ ca, keepAlive: false });
+  t.after(() => localAgent.destroy());
+  const request = (
+    target: string,
+    headers: Record<string, string> = {},
+    agent: https.Agent | false = localAgent,
+  ) =>
     new Promise<number>((resolve, reject) => {
       const req = https.get(
         {
           hostname: '127.0.0.1',
+          // Keep TLS identity independent from the intentionally invalid HTTP Host below.
+          servername: 'localhost',
           port: status.port,
           path: target,
           headers,
-          agent: false,
-          rejectUnauthorized: false,
+          agent,
         },
         (res) => {
           res.resume();
@@ -244,6 +253,9 @@ test('手机服务只发布移动入口及其依赖，拒绝旧会话、网址�
       );
       req.on('error', reject);
     });
+  await assert.rejects(request('/mobile.html', {}, false), {
+    code: 'DEPTH_ZERO_SELF_SIGNED_CERT',
+  });
   for (const target of ['/mobile.html', '/assets/phone.js', '/assets/phone.css', '/assets/shared-123.js'])
     assert.equal(await request(target), 200);
   for (const target of ['/index.html', '/assets/app.js', '/entries.json', '/tls/', '/src/desktop/App.tsx'])

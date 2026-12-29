@@ -177,6 +177,20 @@ input[type='color'] {
   cursor: pointer;
 }
 
+input[type='color'].inventory-color {
+  padding: 5px;
+}
+
+.inventory-stage:focus-visible {
+  outline-offset: -3px;
+}
+
+.inventory-stage:focus-visible ~ .wall-labels [data-focused='true'] {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 input[type='color']::-webkit-color-swatch-wrapper {
   padding: 0;
 }

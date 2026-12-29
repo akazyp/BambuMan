@@ -18,6 +18,7 @@ import type {
 } from '../src/shared/types';
 import type { InventoryDB } from './db';
 import {
+  hasLabelConflict,
   removedLabelBrand,
   matchRememberedLabel,
   mergeLabels,
@@ -74,6 +75,7 @@ export class ScanSession {
     private readonly mobileToken: () => string,
     private readonly ocrBinaryPath: string,
     private readonly underRosetta: boolean,
+    private readonly vision = { read: runMacVisionOcr, now: () => performance.now() },
   ) {
     this.ledger = new ScanLedger(db);
   }
@@ -140,12 +142,9 @@ export class ScanSession {
     }
   }
 
-  private pruneLiveBuffers(now: number): void {
-    for (const [key, entry] of this.liveBuffers.entries()) {
-      if (now - entry.startedAt > LIVE_MERGE_WINDOW_MS) {
-        this.liveBuffers.delete(key);
-      }
-    }
+  private rememberFrame(key: string, entry: LiveBufferEntry): void {
+    this.liveBuffers.delete(key);
+    this.liveBuffers.set(key, entry);
     while (this.liveBuffers.size > MAX_LIVE_BUFFERS) {
       const oldestKey = this.liveBuffers.keys().next().value;
       if (!oldestKey) break;
@@ -333,7 +332,11 @@ export class ScanSession {
     const session = options.source === 'desktop' ? undefined : this.mobileToken();
     const effectiveMode = options.mode ?? this.db.scanMode;
     this.ledger.check(epoch, effectiveMode);
-    const ocr = await runMacVisionOcr(imagePath, this.ocrBinaryPath, this.underRosetta);
+    const source = options.source ?? 'mobile';
+    const bufferKey = source + ':' + (options.clientId?.trim() || '');
+    const receivedAt = this.vision.now();
+    const previous = options.live ? this.liveBuffers.get(bufferKey) : undefined;
+    const ocr = await this.vision.read(imagePath, this.ocrBinaryPath, this.underRosetta);
     // 异步识别返回后，若手机端已取消（AbortController）或连接已断开，放弃后续入库与状态写入
     if (options.shouldAbort?.()) {
       return { status: 'no_match', rawText: '', lines: [] };
@@ -346,8 +349,6 @@ export class ScanSession {
     }
     const lineTexts = ocr.lines.map((l) => l.text);
     const rawText = ocr.fullText.trim();
-    const source = options.source ?? 'mobile';
-    const bufferKey = options.clientId?.trim() || (source === 'desktop' ? '__desktop__' : '__default__');
 
     if (!rawText) {
       this.liveBuffers.delete(bufferKey);
@@ -527,18 +528,21 @@ export class ScanSession {
       this.liveBuffers.delete(bufferKey);
       return { status: 'no_match', message: '拍到多个色号，请只对准一张标签' };
     }
-    const now = Date.now();
-    this.pruneLiveBuffers(now);
-    const activeBuffer = options.live ? this.liveBuffers.get(bufferKey) : undefined;
-    if (activeBuffer && activeBuffer.mode !== effectiveMode) {
-      this.liveBuffers.delete(bufferKey);
-    }
-    const freshBuffer =
-      activeBuffer &&
-      activeBuffer.mode === effectiveMode &&
-      now - activeBuffer.startedAt <= LIVE_MERGE_WINDOW_MS
-        ? activeBuffer
+    const now = this.vision.now();
+    // 手机收到上一帧回执后才取下一帧。以回执到下一帧请求的间隔计连续尝试，
+    // 避免慢速 Vision 永远卡在“识别中”。切模式、换标签或会话重置都要重新计数。
+    const continuous =
+      previous &&
+      previous === this.liveBuffers.get(bufferKey) &&
+      previous.mode === effectiveMode &&
+      receivedAt >= previous.updatedAt &&
+      receivedAt - previous.updatedAt <= LIVE_MERGE_WINDOW_MS &&
+      !hasLabelConflict(previous.parsed, parsed)
+        ? previous
         : undefined;
+    // 超过四秒的内容不参与补全和记忆匹配。第三次仍不完整时只显示本轮有效字段。
+    const freshBuffer =
+      continuous && now - continuous.startedAt <= LIVE_MERGE_WINDOW_MS ? continuous : undefined;
 
     // 3. In live camera mode, suppress random desk/background text that doesn't look like a filament label
     if (options.live) {
@@ -580,13 +584,12 @@ export class ScanSession {
       return this.buildCooldownPayload(parsed, rawText, lineTexts);
     }
 
-    // 5. Live multi-frame merge (up to 3 frames within 4s per clientId when fields are missing)
+    // 5. At most three consecutive attempts. Only fresh fields can cross frames.
     if (options.live) {
-      let frames = 1;
-      let startedAt = now;
+      const frames = (continuous?.frames ?? 0) + 1;
+      let startedAt = receivedAt;
       if (freshBuffer) {
         parsed = this.enrichMergedParsed(mergeLabels(freshBuffer.parsed, parsed), currentState);
-        frames = freshBuffer.frames + 1;
         startedAt = freshBuffer.startedAt;
         if (
           effectiveMode === 'add' &&
@@ -599,7 +602,7 @@ export class ScanSession {
 
       if (parsed.draft.missing.length > 0 && !parsed.remembered) {
         if (frames < LIVE_MERGE_MAX_FRAMES) {
-          this.liveBuffers.set(bufferKey, {
+          this.rememberFrame(bufferKey, {
             mode: effectiveMode,
             parsed,
             frames,

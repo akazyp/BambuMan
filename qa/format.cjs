@@ -1,26 +1,16 @@
 'use strict';
 const assert = require('node:assert/strict');
+const { setPhoneViewport } = require('./helpers.cjs');
 module.exports = async ({
   phonePage: p,
   desktopPage: d,
-  electronApp,
   takeShot,
   getDesktopState,
   waitForSpoolCount,
   assertNoOverflow,
 }) => {
   p.setDefaultTimeout(6000);
-  const win = await electronApp.browserWindow(p);
-  const size = async (width, height) => {
-    await win.evaluate(
-      (w, dims) => {
-        w.setResizable(true);
-        w.setContentSize(...dims);
-      },
-      [width, height],
-    );
-    await p.waitForFunction(([w, h]) => innerWidth === w && innerHeight === h, [width, height]);
-  };
+  const size = (width, height) => setPhoneViewport(p, width, height);
   const state = () => getDesktopState(d);
   const wait = (n) => waitForSpoolCount(d, n, 4500);
   const btn = (name) => p.getByRole('button', { name, exact: typeof name === 'string' });

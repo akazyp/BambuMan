@@ -25,7 +25,7 @@ async function broker(t: TestContext, vault?: PrinterVault) {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const port = (server.address() as { port: number }).port;
-  const fleet = new PrinterFleet({ db, vault, onEvent: () => {}, port });
+  const fleet = new PrinterFleet({ db, vault, onEvent: () => {}, port, loopbackCa: cert });
   t.after(() => {
     fleet.stop();
     server.close();
@@ -34,6 +34,7 @@ async function broker(t: TestContext, vault?: PrinterVault) {
   return {
     db,
     fleet,
+    port,
     data,
     config,
     reply: (handler: typeof answer) => {
@@ -66,9 +67,21 @@ test('取消连接与设备响应并发，不会新增设备或占用编号', as
   assert.notEqual((await fleet.connect(config)).connectionState, 'connected');
   assert.deepEqual(db.getSettings(), before);
 });
+test('回环测试连接也必须核对证书，错误的签发证书不允许通过', async (t) => {
+  const { db, config, port } = await broker(t);
+  const { dir } = fixture(t);
+  const unrelated = ensureSelfSignedCert(dir, '127.0.0.1');
+  const untrusted = new PrinterFleet({ db, port, loopbackCa: unrelated.cert, onEvent: () => {} });
+  t.after(() => untrusted.stop());
+  const before = db.getSettings();
+  const result = await untrusted.connect(config);
+  assert.equal(result.connectionState, 'error');
+  assert.deepEqual(db.getSettings(), before);
+});
+
 test('正常端口禁止发送凭据到本地测试代理及非内网地址', () => {
   assert.throws(() => printerTls('127.0.0.1', 'TEST0123'), /本地/);
-  assert.throws(() => printerTls('192.0.2.1', 'TEST0123', true), /本地/);
+  assert.throws(() => printerTls('192.0.2.1', 'TEST0123', Buffer.from('test')), /本地/);
   assert.throws(() => printerTls('test.invalid', 'TEST0123'), /本地/);
 });
 test('AMS 适配与线径分别校验，显式确认仅限本次，外挂供料无需确认 AMS', (t) => {

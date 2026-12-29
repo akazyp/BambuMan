@@ -9,6 +9,7 @@ export interface FetchSliceInfoOptions {
   ip: string;
   accessCode: string;
   port?: number;
+  loopbackCa?: Buffer;
   gcodeFile?: string;
   subtaskName?: string;
   timeoutMs?: number;
@@ -343,7 +344,7 @@ export async function fetchSliceInfoFromPrinterFtps(
   const timeoutMs = opts.timeoutMs ?? 15_000;
   let secure: tls.ConnectionOptions;
   try {
-    secure = printerTls(opts.ip, opts.serial, port !== 990);
+    secure = printerTls(opts.ip, opts.serial, port !== 990 ? opts.loopbackCa : undefined);
   } catch {
     return { ok: false, error: '切片连接的设备证书无法验证' };
   }

@@ -20,6 +20,10 @@ test('自动审查只允许文档省略验收条件，并检查更名前的路�
   assert.ok(result(filled, []).reason);
   assert.ok(result(filled, [...files, ...files]).reason);
   assert.equal(result(filled).reason, undefined);
+  assert.ok(result('<!-- unfinished\n' + filled).reason);
+  assert.ok(result('## 预期行为\n<!-- only\n a reminder -->\n## 验证\n运行测试').reason);
+  assert.ok(result('## 预<!-- note -->期行为\n说明\n## 验证\n通过').reason);
+  assert.equal(result('<!-- directions -->\n' + filled + '\n<!-- done -->').reason, undefined);
   assert.equal(result('## Expected behavior\nStocks stay unchanged\n## Tests\nnpm test').reason, undefined);
 });
 

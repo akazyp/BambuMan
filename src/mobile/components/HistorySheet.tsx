@@ -53,7 +53,12 @@ export const HistorySheet: React.FC<HistorySheetProps> = ({
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-4">
+        <div
+          role="region"
+          aria-label="扫描记录明细"
+          tabIndex={0}
+          className="min-h-0 flex-1 overflow-y-auto px-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4ade80]"
+        >
           {entries.length === 0 ? (
             <div className="py-8 text-center text-xs text-[#80858e]">暂无记录</div>
           ) : (

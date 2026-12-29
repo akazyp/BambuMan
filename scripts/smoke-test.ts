@@ -1,7 +1,9 @@
+import { readTextRecord } from '../electron/fileAccess';
 import { addModelManifests } from './modelFixture';
 import { randomUUID } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { execFileSync, spawn } from 'node:child_process';
+import { promisify } from 'node:util';
+import { execFile, execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import https from 'node:https';
 import os from 'node:os';
@@ -187,13 +189,14 @@ async function run() {
       migrated.getSpecById('bambu-10100')?.barcodes.includes('6970000123456'),
       'Barcodes on catalogue colors must migrate',
     );
-    const stored = JSON.parse(fs.readFileSync(userFile, 'utf-8'));
+    const persisted = readTextRecord(userFile, 64 * 1024 * 1024, 'Invalid test inventory');
+    const stored = JSON.parse(persisted.text);
     assert.equal(stored.schemaVersion, 2);
     assert.equal(stored.specs, undefined, 'Catalogue must not be written into user data');
     assert.ok(
       stored.usedSpecs.length <= 3 && stored.customSpecs.length === 1 && stored.customBrands.length === 1,
     );
-    assert.equal(fs.statSync(userFile).mode & 0o077, 0, 'User data must be private to the user');
+    assert.equal(persisted.mode & 0o077, 0, 'User data must be private to the user');
     assert.ok(
       new InventoryDB(legacyDir).getSpecById('bambu-00000'),
       'Retired color must survive a second launch',
@@ -246,14 +249,10 @@ async function run() {
 
     // HTTP 200 on /mobile.html
     const mobileHtmlStatus = await new Promise<number>((resolve, reject) => {
-      const req = https.get(
-        `https://127.0.0.1:${status.port}/mobile.html`,
-        { rejectUnauthorized: false },
-        (res) => {
-          res.resume();
-          resolve(res.statusCode ?? 0);
-        },
-      );
+      const req = https.get(`https://127.0.0.1:${status.port}/mobile.html`, { ca: cert.cert }, (res) => {
+        res.resume();
+        resolve(res.statusCode ?? 0);
+      });
       req.on('error', reject);
     });
     assert.equal(mobileHtmlStatus, 200, `Expected /mobile.html HTTP 200, got ${mobileHtmlStatus}`);
@@ -266,7 +265,7 @@ async function run() {
       [endpoint + '?token=' + status.token, origin, status.token],
     ]) {
       const badCloseCode = await new Promise<number>((resolve) => {
-        const invalid = new WebSocket(url, { origin: from, rejectUnauthorized: false });
+        const invalid = new WebSocket(url, { origin: from, ca: cert.cert });
         invalid.on('open', () => invalid.send(JSON.stringify({ type: 'authenticate', token })));
         invalid.on('close', (code) => resolve(code));
         invalid.on('error', () => {});
@@ -274,7 +273,7 @@ async function run() {
       assert.equal(badCloseCode, 4001, 'An unauthorized WebSocket should be closed');
       assert.equal(server.getStatus().connectedClients, 0);
     }
-    const ws = new WebSocket(endpoint, { origin, rejectUnauthorized: false });
+    const ws = new WebSocket(endpoint, { origin, ca: cert.cert });
     ws.once('open', () => ws.send(JSON.stringify({ type: 'authenticate', token: status.token })));
     const waitForMessage = (predicate: (msg: Record<string, unknown>) => boolean) =>
       new Promise<Record<string, unknown>>((resolve, reject) => {
@@ -358,7 +357,10 @@ async function run() {
     console.log('   OK: HTTPS/WSS CompanionServer full scan-bind-add-lookup flow passed.');
 
     console.log('5) Checking real macOS Apple Vision OCR end-to-end over POST /api/ocr...');
-    const renderLabelPng = (outPath: string, lines: string[]) => {
+    // Swift 首次编译可能超过 HTTPS 空闲超时。生成图片时保持事件循环可用，
+    // 让同进程的伴侣服务和客户端都能及时关闭旧连接。
+    const runSwift = promisify(execFile);
+    const renderLabelPng = async (outPath: string, lines: string[]) => {
       const swiftCode = `
 import AppKit
 import CoreGraphics
@@ -380,7 +382,7 @@ NSGraphicsContext.restoreGraphicsState()
 let png = rep.representation(using: .png, properties: [:])!
 try png.write(to: URL(fileURLWithPath: ${JSON.stringify(outPath)}))
 `;
-      execFileSync('swift', ['-'], { input: swiftCode, stdio: ['pipe', 'pipe', 'inherit'] });
+      await runSwift('swift', ['-e', swiftCode], { timeout: 120_000 });
     };
 
     const apiRequest = (
@@ -402,7 +404,7 @@ try png.write(to: URL(fileURLWithPath: ${JSON.stringify(outPath)}))
           `https://127.0.0.1:${status.port}${apiPath}`,
           {
             method,
-            rejectUnauthorized: false,
+            ca: cert.cert,
             headers,
           },
           (res) => {
@@ -456,7 +458,14 @@ try png.write(to: URL(fileURLWithPath: ${JSON.stringify(outPath)}))
     assert.ok(catalogBrands.some((b) => b.id === 'bambu-lab' && b.series[0]?.colors[0]?.colorHex));
 
     const bambuImg = path.join(tmpRoot, 'bambu-label.png');
-    renderLabelPng(bambuImg, ['Bambu Lab', 'PLA Basic', 'Bambu Green', '10501', 'Filament Refill', '1kg']);
+    await renderLabelPng(bambuImg, [
+      'Bambu Lab',
+      'PLA Basic',
+      'Bambu Green',
+      '10501',
+      'Filament Refill',
+      '1kg',
+    ]);
     const bambuOcrRes = await postOcr(bambuImg);
     assert.equal(bambuOcrRes.statusCode, 200);
     assert.equal(
@@ -471,7 +480,7 @@ try png.write(to: URL(fileURLWithPath: ${JSON.stringify(outPath)}))
 
     // eSUN third-party flow: 1st scan -> draft (no desktop popup for mobile) -> confirm -> 2nd scan auto-adds via memory
     const esunImg = path.join(tmpRoot, 'esun-label.png');
-    renderLabelPng(esunImg, ['eSUN', 'PLA+', 'Sky Blue', '1kg', '205-225C']);
+    await renderLabelPng(esunImg, ['eSUN', 'PLA+', 'Sky Blue', '1kg', '205-225C']);
     const esunOcr1 = await postOcr(esunImg);
     assert.equal(esunOcr1.statusCode, 200);
     assert.equal(
@@ -650,7 +659,7 @@ try png.write(to: URL(fileURLWithPath: ${JSON.stringify(outPath)}))
 
     // Live mode: random non-filament background text returns no_match quietly
     const noiseImg = path.join(tmpRoot, 'noise.png');
-    renderLabelPng(noiseImg, ['Welcome to Desk', 'Coffee Cup 2026']);
+    await renderLabelPng(noiseImg, ['Welcome to Desk', 'Coffee Cup 2026']);
     const noiseRes = await postOcr(noiseImg, { live: true });
     assert.equal(noiseRes.statusCode, 200);
     assert.equal(noiseRes.body.status, 'no_match');
@@ -671,7 +680,7 @@ try png.write(to: URL(fileURLWithPath: ${JSON.stringify(outPath)}))
 
     // Same brand/color with a different printed weight (0.75kg) must use 750g rather than reusing 500g from the 1kg memory
     const esun750Img = path.join(tmpRoot, 'esun-label-750g.png');
-    renderLabelPng(esun750Img, ['eSUN', 'PLA+', 'Sky Blue', '0.75kg', '205-225C']);
+    await renderLabelPng(esun750Img, ['eSUN', 'PLA+', 'Sky Blue', '0.75kg', '205-225C']);
     const esun750 = await postOcr(esun750Img);
     assert.equal(esun750.statusCode, 200);
     if (esun750.body.status === 'added') {
@@ -765,6 +774,7 @@ try png.write(to: URL(fileURLWithPath: ${JSON.stringify(outPath)}))
     const printer = new BambuPrinterService({
       db: dbAms,
       port: brokerPort,
+      loopbackCa: cert.cert,
       onEvent: () => {},
     });
 
@@ -1406,6 +1416,7 @@ try png.write(to: URL(fileURLWithPath: ${JSON.stringify(outPath)}))
     const printerDed = new BambuPrinterService({
       db: dbDed,
       port: broker2Port,
+      loopbackCa: cert.cert,
       ftpsPort,
       onLog: (lvl, msg) => dedLogs.push(`[${lvl}] ${msg}`),
       onEvent: () => {},
@@ -1575,7 +1586,13 @@ try png.write(to: URL(fileURLWithPath: ${JSON.stringify(outPath)}))
       });
       const all = () => ids.map((id) => fleetDb.getState().spools.find((s) => s.id === id)!);
       const grams = () => all().map((s) => s.remainingG);
-      const fleet = new PrinterFleet({ db: fleetDb, port: broker2Port, ftpsPort, onEvent: () => {} });
+      const fleet = new PrinterFleet({
+        db: fleetDb,
+        loopbackCa: cert.cert,
+        port: broker2Port,
+        ftpsPort,
+        onEvent: () => {},
+      });
       const wait = async (test: () => boolean, name: string, timeout = 4500) => {
         for (let end = Date.now() + timeout; Date.now() < end;) {
           if (test()) return;

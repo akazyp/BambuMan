@@ -1,8 +1,8 @@
 const assert = require('node:assert/strict');
+const { setPhoneViewport } = require('./helpers.cjs');
 module.exports = async ({
   phonePage: p,
   desktopPage: d,
-  electronApp,
   takeShot,
   getDesktopState,
   waitForSpoolCount,
@@ -33,17 +33,7 @@ module.exports = async ({
     assert.equal(st.labelMemory.length, 0);
     return st;
   }
-  const win = await electronApp.browserWindow(p);
-  const size = async (width, height) => {
-    await win.evaluate(
-      (w, dims) => {
-        w.setResizable(true);
-        w.setContentSize(...dims);
-      },
-      [width, height],
-    );
-    await p.waitForFunction(([w, h]) => innerWidth === w && innerHeight === h, [width, height]);
-  };
+  const size = (width, height) => setPhoneViewport(p, width, height);
   await open('g021');
   await shot('02-letter-code');
   await btn(/橙色.*G021/).click();
@@ -121,6 +111,15 @@ module.exports = async ({
   await shot('08-lookup');
   await btn('扫描记录').click();
   await p.getByRole('dialog', { name: '本次扫描记录' }).waitFor();
+  const history = p.getByRole('region', { name: '扫描记录明细' });
+  await history.focus();
+  assert.equal(await history.evaluate((el) => el === document.activeElement), true);
+  await history.press('End');
+  await p.waitForFunction(() => {
+    const view = document.querySelector('[aria-label="扫描记录明细"]');
+    return view && (view.scrollHeight <= view.clientHeight || view.scrollTop > 0);
+  });
+  await history.press('Home');
   await shot('08-history');
   await btn('关闭').click();
   assert.equal((await state()).spools.length, 10);

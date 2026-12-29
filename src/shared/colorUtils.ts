@@ -82,11 +82,14 @@ export function colorDistanceLab(hexA: string, hexB: string): number {
   return Math.sqrt(dl * dl + da * da + db * db);
 }
 
-export function colorSimilarityPct(hexA: string, hexB: string): number {
-  const deltaE = colorDistanceLab(hexA, hexB);
-  // CIE76 ΔE=0 -> 100%, ΔE=100 -> 0%
-  return Math.max(0, Math.min(100, Math.round(100 - deltaE)));
-}
+// ΔE 可以超过 100，直接显示距离，避免不同的远色都被截断成同一个百分比。
+export const colorDistanceLabel = (distance: number): string => '色差 ' + distance.toFixed(1);
+export const colorDistanceHint = '屏幕色差 ΔE76 越小越接近。材质、光泽和批次会影响实物，请以打样为准。';
+// 兼容原有相对评分接口和大色差提醒边界，不作为实物合格标准。
+const relativeScore = (distance: number) => Math.max(0, Math.min(100, Math.round(100 - distance)));
+export const colorSimilarityPct = (hexA: string, hexB: string): number =>
+  relativeScore(colorDistanceLab(hexA, hexB));
+export const largeColorDifference = (distance: number): boolean => relativeScore(distance) < 60;
 
 export function isLightColor(hex: string): boolean {
   const { r, g, b } = hexToRgb(hex);

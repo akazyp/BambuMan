@@ -39,9 +39,11 @@ async function run(
     eventPath,
     JSON.stringify({
       repository: base,
-      ...(reviewEvent
-        ? { workflow_run: { event: 'pull_request_review', pull_requests: [], head_sha: sha } }
-        : { pull_request: pr }),
+      workflow_run: {
+        event: reviewEvent ? 'pull_request_review' : 'pull_request',
+        pull_requests: reviewEvent ? [] : [{ number: pr.number }],
+        head_sha: sha,
+      },
     }),
   );
   const writes = [];

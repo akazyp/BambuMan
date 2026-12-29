@@ -15,6 +15,7 @@
  */
 
 const assert = require('node:assert/strict');
+const { setPhoneViewport } = require('./helpers.cjs');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -300,6 +301,7 @@ async function run() {
 
     phonePage = await phonePagePromise;
     await phonePage.waitForLoadState('domcontentloaded');
+    await setPhoneViewport(phonePage, PHONE_WIDTH, PHONE_HEIGHT);
 
     // 注入内存画布 canvas.captureStream 模拟手机视频输入（绝不触碰真实相机）
     await phonePage.addInitScript(() => {
@@ -467,23 +469,13 @@ async function run() {
     assert.equal(stateAfterCooldown.spools.length, 1, '连续 cooldown_same 后库存应仍为 1 卷');
     await takeShot(phonePage, '02-live-cooldown-same.png');
     await phonePage.getByRole('button', { name: '暂停', exact: true }).click();
-    const win = await electronApp.browserWindow(phonePage);
     for (const [width, height] of [
       [320, 568],
       [375, 667],
       [844, 390],
       [PHONE_WIDTH, PHONE_HEIGHT],
     ]) {
-      await win.evaluate(
-        (w, dims) => {
-          w.setResizable(true);
-          w.setContentSize(dims[0], dims[1]);
-        },
-        [width, height],
-      );
-      await phonePage.waitForFunction(([w, h]) => innerWidth === w && innerHeight === h, [width, height], {
-        timeout: 4000,
-      });
+      await setPhoneViewport(phonePage, width, height);
       const bounds = await frame.boundingBox();
       const tools = await phonePage.locator('footer').boundingBox();
       assert.ok(bounds && tools && bounds.width > 100 && bounds.height > 100, '取景范围过小');

@@ -1,11 +1,12 @@
 import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { GalleryHorizontal, LayoutGrid, List, Pipette, Plus, Printer, Smartphone, X } from 'lucide-react';
-import { colorDistanceLab, colorSimilarityPct } from '@shared/colorUtils';
+import { colorDistanceLab, colorDistanceLabel, colorDistanceHint } from '@shared/colorUtils';
 import type { Brand, FilamentSpec, SpoolItem } from '@shared/types';
 import { SpoolScene, type SceneInsets, type SceneMode, type SceneSpec } from '../gl/spoolScene';
 import { MATERIAL_OPTIONS, STATUS_META, formatWeight, hueRank, matchesQuery, specHaystack } from '../labels';
 import { lookOf } from '../look';
 import { SpoolGlyph } from './SpoolGlyph';
+import { InventoryFallback, type WallItem } from './InventoryFallback';
 import { Button, Chip, IconButton, SearchField, Segmented, SeriesTag, TopBar, swatchBg } from './ui';
 
 interface ColorWallViewProps {
@@ -25,14 +26,6 @@ interface ColorWallViewProps {
 }
 
 type StockFilter = 'active' | 'low' | 'all';
-
-interface WallItem {
-  spec: FilamentSpec;
-  brand?: Brand;
-  rolls: SpoolItem[];
-  remainingG: number;
-  low: boolean;
-}
 
 interface EyeDropperCtor {
   new (): { open: () => Promise<{ sRGBHex: string }> };
@@ -83,8 +76,6 @@ const distanceTo = (hex: string, s: FilamentSpec) =>
     colorDistanceLab(hex, s.colorHex),
     s.secondaryHex ? colorDistanceLab(hex, s.secondaryHex) : Infinity,
   );
-const similarityTo = (hex: string, s: FilamentSpec) =>
-  Math.max(colorSimilarityPct(hex, s.colorHex), s.secondaryHex ? colorSimilarityPct(hex, s.secondaryHex) : 0);
 
 export const ColorWallView: React.FC<ColorWallViewProps> = ({
   brands,
@@ -210,18 +201,26 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
 
   const isEmpty = spools.length === 0;
 
+  const rememberFocus = useCallback((id: string | null, byUser: boolean) => {
+    lastFocus = id;
+    setFocusId(id);
+    if (byUser && id && followRef.current) openRef.current(id);
+  }, []);
+  const focusColor = useCallback(
+    (id: string, byUser = true) => {
+      if (sceneRef.current) sceneRef.current.focusSpec(id, byUser);
+      else rememberFocus(id, byUser);
+    },
+    [rememberFocus],
+  );
+
   useEffect(() => {
     const host = hostRef.current;
-    if (!host || isEmpty) return;
+    if (!host || isEmpty || noGl) return;
     let scene: SpoolScene;
     try {
       scene = new SpoolScene(host, {
-        onFocus: (id, byUser) => {
-          lastFocus = id;
-          setFocusId(id);
-          // 详情开着时拨动料卷，详情跟着换
-          if (byUser && id && followRef.current) openRef.current(id);
-        },
+        onFocus: rememberFocus,
         onOpen: (id) => openRef.current(id),
       });
     } catch (err) {
@@ -230,11 +229,14 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
       return;
     }
     sceneRef.current = scene;
+    const lost = () => setNoGl(true);
+    scene.canvas.addEventListener('webglcontextlost', lost);
     return () => {
+      scene.canvas.removeEventListener('webglcontextlost', lost);
       sceneRef.current = null;
       scene.dispose();
     };
-  }, [isEmpty]);
+  }, [isEmpty, noGl, rememberFocus]);
 
   const insets = useMemo<SceneInsets>(() => {
     const right = detailOpen ? DETAIL_WIDTH : 0;
@@ -248,15 +250,15 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
     if (!s) return;
     s.setInsets(insets);
     s.setMode(mode);
-  }, [insets, mode, isEmpty]);
+  }, [insets, mode, isEmpty, noGl]);
 
   useEffect(() => {
     sceneRef.current?.setSpecs(sceneSpecs, lastFocus);
-  }, [sceneSpecs, isEmpty]);
+  }, [sceneSpecs, isEmpty, noGl]);
 
   useEffect(() => {
     sceneRef.current?.setLabels(mode === 'wall' ? labelRefs.current : new Map());
-  }, [mode, items]);
+  }, [mode, items, noGl]);
 
   const changeMode = useCallback((m: SceneMode) => {
     setMode(m);
@@ -279,22 +281,27 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
         // 详情开着时，左右键直接切到相邻的颜色
         const next = items[items.findIndex((i) => i.spec.id === selectedSpecId) + dir];
         if (next) openRef.current(next.spec.id);
-      } else if (dir) sceneRef.current?.step(dir);
-      else if (e.key === 'Enter' && !detailOpen && lastFocus && !el.closest('button'))
-        openRef.current(lastFocus);
+      } else if (dir && shown) {
+        if (sceneRef.current) sceneRef.current.step(dir);
+        else {
+          const next = items[items.indexOf(shown) + dir];
+          if (next) focusColor(next.spec.id);
+        }
+      } else if (e.key === 'Enter' && !detailOpen && shown && !el.closest('button,a'))
+        openRef.current(shown.spec.id);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [detailOpen, items, selectedSpecId]);
+  }, [detailOpen, items, selectedSpecId, shown, focusColor]);
 
   const selected = items.find((i) => i.spec.id === selectedSpecId);
   const hasSelection = selected !== undefined;
   // 反过来，从别处选中某款时料卷转过去
   useEffect(() => {
     sceneRef.current?.setSelected(selectedSpecId);
-    if (selectedSpecId) sceneRef.current?.focusSpec(selectedSpecId, false);
+    if (selectedSpecId && hasSelection) focusColor(selectedSpecId, false);
     // 选中的颜色被删光又撤销回来时，也要重新对焦
-  }, [selectedSpecId, hasSelection, isEmpty]);
+  }, [selectedSpecId, hasSelection, isEmpty, noGl, focusColor]);
 
   const pickTarget = (hex: string) => {
     setTarget(hex.toUpperCase());
@@ -373,17 +380,40 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
   return (
     <div key="stage" className="relative h-full overflow-hidden">
       <div className={`absolute inset-0 ${mode === 'wall' ? 'wall-mask' : ''}`}>
-        <div ref={hostRef} className="absolute inset-0 touch-none" aria-label="耗材料卷展示区" />
+        <div
+          ref={hostRef}
+          className="inventory-stage absolute inset-0 touch-none"
+          aria-hidden={noGl || !shown}
+          tabIndex={!noGl && shown ? 0 : undefined}
+          role="region"
+          aria-label="耗材料卷展示区"
+          aria-describedby="stock-controls stock-current"
+          aria-keyshortcuts="ArrowLeft ArrowRight Enter"
+        />
+        <span className="sr-only" id="stock-controls">
+          按左右方向键切换颜色，按回车键查看料卷详情。也可在列表中逐卷盘点。
+        </span>
+        <span className="sr-only" id="stock-current" role="status" aria-atomic="true">
+          {shown &&
+            [
+              shown.brand?.shortName,
+              shown.spec.series,
+              shown.spec.colorName,
+              shown.rolls.length + ' 卷',
+              formatWeight(shown.remainingG),
+            ].join('，')}
+        </span>
 
         {/* 色墙模式的名称标签，跟随料卷移动 */}
         {mode === 'wall' && !noGl && (
           <div
-            className="a-fade pointer-events-none absolute inset-0 overflow-hidden"
+            className="wall-labels a-fade pointer-events-none absolute inset-0 overflow-hidden"
             style={{ animationDelay: '300ms' }}
           >
             {items.map((i) => (
               <div
                 key={i.spec.id}
+                data-focused={i === shown ? 'true' : undefined}
                 ref={(el) => {
                   if (el) labelRefs.current.set(i.spec.id, el);
                   else labelRefs.current.delete(i.spec.id);
@@ -400,7 +430,9 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
                   {i.rolls.length} 卷 · {formatWeight(i.remainingG)}
                 </div>
                 {target && (
-                  <div className="num mt-0.5 text-xs text-accent">接近 {similarityTo(target, i.spec)}%</div>
+                  <div className="num mt-0.5 text-xs text-accent">
+                    {colorDistanceLabel(distanceTo(target, i.spec))}
+                  </div>
                 )}
               </div>
             ))}
@@ -408,37 +440,18 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
         )}
       </div>
 
-      {noGl && (
-        <div
-          className="absolute inset-x-0 bottom-0 top-28 overflow-y-auto px-6 pb-8"
-          style={{ right: detailOpen ? DETAIL_WIDTH : 0 }}
-        >
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-6">
-            {items.map((i) => (
-              <button
-                key={i.spec.id}
-                type="button"
-                onClick={() => onSelectSpec(i.spec.id)}
-                className="text-center"
-              >
-                <SpoolGlyph
-                  {...lookOf(i.spec)}
-                  fill={i.rolls[0].remainingG / i.rolls[0].initialWeightG}
-                  format={i.rolls[0].format}
-                  size={104}
-                />
-                <div className="mt-2 truncate text-[13px]">{i.spec.colorName}</div>
-                <div className="truncate text-xs text-dim">
-                  {i.spec.series} {i.spec.colorCode}
-                </div>
-                <div className={i.low ? 'text-warn' : 'text-dim'}>
-                  {i.rolls.length} 卷 · {formatWeight(i.remainingG)}
-                </div>
-                {target && <div className="text-xs text-accent">接近 {similarityTo(target, i.spec)}%</div>}
-              </button>
-            ))}
-          </div>
-        </div>
+      {noGl && shown && (
+        <InventoryFallback
+          right={detailOpen ? DETAIL_WIDTH : 0}
+          mode={mode}
+          items={items}
+          shown={shown}
+          target={target}
+          distanceTo={distanceTo}
+          focus={focusColor}
+          open={onSelectSpec}
+          retry={() => setNoGl(false)}
+        />
       )}
 
       {/* 顶部控制 */}
@@ -457,10 +470,10 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
             <input
               type="color"
               aria-label="目标颜色"
-              title="目标颜色"
+              title={target ? colorDistanceHint : '目标颜色'}
               value={target ?? '#14C65A'}
               onChange={(e) => pickTarget(e.target.value)}
-              className="mr-2 h-[18px] w-[18px]"
+              className="inventory-color mr-1 h-7 w-7"
             />
             {target && (
               <IconButton label="清除目标色" onClick={() => setTarget(null)}>
@@ -468,19 +481,12 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
               </IconButton>
             )}
           </div>
-          {noGl ? (
-            <Button onClick={onList}>
-              <List size={15} />
-              列表
-            </Button>
-          ) : (
-            <Segmented<SceneMode | 'list'>
-              label="浏览方式"
-              value={mode}
-              options={MODES}
-              onChange={(next) => (next === 'list' ? onList() : changeMode(next))}
-            />
-          )}
+          <Segmented<SceneMode | 'list'>
+            label="浏览方式"
+            value={mode}
+            options={MODES}
+            onChange={(next) => (next === 'list' ? onList() : changeMode(next))}
+          />
           {!detailOpen && (
             <Button kind="primary" onClick={onGoToCatalog}>
               <Plus size={15} />
@@ -510,7 +516,7 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
                   }`}
                 >
                   {name.replace(new RegExp(`^${material}[\\s-]*`), '') || name}{' '}
-                  <span className="num opacity-60">{n}</span>
+                  <span className="num text-dim">{n}</span>
                 </button>
               ))}
             </span>
@@ -552,7 +558,7 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
       )}
 
       {/* 流转模式底部：当前料卷 + 全部颜色的色带 */}
-      {!noGl && mode === 'flow' && shown && (
+      {mode === 'flow' && shown && (
         <div
           className="pointer-events-none absolute bottom-0 left-0 px-6 pb-5 transition-[right] duration-300"
           style={{ right: detailOpen ? DETAIL_WIDTH : 0 }}
@@ -581,13 +587,16 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
               </button>
             )}
             <div key={`r-${shown.spec.id}`} className="pointer-events-auto flex shrink-0 items-end gap-4">
-              <div className="flex items-end gap-1.5" aria-label="每卷余量">
+              <div className="flex items-end gap-1.5" role="group" aria-label="每卷余量">
                 {shown.rolls.slice(0, 10).map((r) => (
                   <span
                     key={r.id}
                     title={`${r.location}，${formatWeight(r.remainingG)}，${STATUS_META[r.status].label}`}
                     className="relative h-10 w-2.5 overflow-hidden rounded-[3px] bg-white/10"
                   >
+                    <span className="sr-only">
+                      {r.location}，{formatWeight(r.remainingG)}，{STATUS_META[r.status].label}
+                    </span>
                     <span
                       className="absolute inset-x-0 bottom-0 transition-[height] duration-500"
                       style={{
@@ -621,9 +630,9 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
                   aria-pressed={on}
                   aria-label={`${i.spec.colorName}，${i.spec.series}，${formatWeight(i.remainingG)}`}
                   title={`${i.spec.colorName}  ${formatWeight(i.remainingG)}`}
-                  onClick={() => sceneRef.current?.focusSpec(i.spec.id)}
-                  className={`min-w-[12px] rounded-[3px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)] transition-all duration-300 ease-out-soft hover:h-7 ${
-                    on ? 'h-9' : 'h-5'
+                  onClick={() => focusColor(i.spec.id)}
+                  className={`min-w-6 rounded-[3px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)] transition-all duration-300 ease-out-soft hover:h-7 ${
+                    on ? 'h-9' : 'h-6'
                   }`}
                   style={{
                     flexGrow: Math.max(300, i.remainingG) * (on ? 1.5 : 1),

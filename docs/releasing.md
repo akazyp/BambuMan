@@ -22,7 +22,8 @@ flowchart LR
 
 - [Verify](../.github/workflows/verify.yml) 检查仓库公开文件范围、依赖审计、格式、类型、许可、工作流和代码规则。Gitleaks 独立扫描待提交的文件，检查可能泄露的凭据。CodeQL 对 JavaScript 与 TypeScript 运行扩展安全查询。分析失败、报告缺失、错误级别或安全严重性 ≥ 7 的发现都会阻止通过。其他发现可在日志查看。
 - 两台 macOS 运行器分别使用 Apple 芯片和 Intel，构建桌面、手机与原生 OCR，运行回归、冒烟及核心 UI 场景。Apple 芯片运行器额外执行完整 UI 场景。前置任务均通过才会得到 `Quality gate`。
-- [Integrate](../.github/workflows/integrate.yml) 从主分支读取策略，重新查询 GitHub 的 PR、审核和 Verify 结果，写入 `Maintainer review`。仓库所有者从本仓库发起的非草稿 PR 可在全部检查通过后自动合并。其他来源需要仓库所有者批准最新提交。推送新提交会使旧批准失效。
+- [Review signal](../.github/workflows/review-signal.yml) 监听 PR、草稿状态、标签和审查变化。该任务不检出代码，不申请仓库写权限，仅发出状态变化通知。保留 GitHub 对公开仓库的默认事件限制。
+- [Integrate](../.github/workflows/integrate.yml) 在 Verify 或 Review signal 完成后从主分支读取策略，重新查询 GitHub 的 PR、审核和 Verify 结果，写入 `Maintainer review`。仓库所有者从本仓库发起的非草稿 PR 可在全部检查通过后自动合并。其他来源需要仓库所有者批准最新提交。推送新提交会使旧批准失效。
 - 草稿、`hold` 或 `do not merge` 标签，以及维护者尚未撤销的变更请求都会暂停合并。处理冲突和未解决的讨论后，如无新事件触发，可在 Actions 中手动运行 Integrate 重新核对。
 - 合并采用 squash，最后一次检查针对 PR 当前提交。过期的测试、同名分支或其他工作流的结果不能替代该提交的检查。
 - 除纯文档外，PR 描述需分别写清预期行为和验证方法。空模板、只有勾选项或改动清单不完整时暂停合并。Integrate 的任务摘要列出受影响模块、相关测试和每个文件的首处修改位置。描述只供审查，工作流不执行其中的命令。
@@ -30,7 +31,7 @@ flowchart LR
 
 ## 仓库设置
 
-上游仓库使用 squash 合并。保护 `main` 时要求通过 PR 提交，要求分支与主线同步、解决所有讨论，并将 `Quality gate` 与 `Maintainer review` 设为必需检查。规则同样适用于管理员。保留单人维护者可提交自己的 PR，外部贡献的批准条件由策略检查。禁止强推和删除主线。
+上游仓库使用 squash 合并。保护 `main` 时要求通过 PR 提交，要求分支与主线同步、解决所有讨论，并将 `Static review and tests`、`Quality gate` 与 `Maintainer review` 设为必需检查。规则同样适用于管理员。保留单人维护者可提交自己的 PR，外部贡献的批准条件由策略检查。禁止强推和删除主线。
 
 `release` 允许发布作业做快进更新，禁止强推和删除。任何人都不应手工移动已发布的 `vX.Y.Z` 标签。分支规则由 GitHub 管理，Fork 不会继承上游设置。Fork 如要自行发布，须复核上游仓库限制、源代码链接、应用标识、许可和仓库权限。
 

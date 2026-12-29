@@ -12,7 +12,14 @@ import {
   Wand2,
   X,
 } from 'lucide-react';
-import { colorDistanceLab, colorSimilarityPct, isValidHex, normalizeHex } from '@shared/colorUtils';
+import {
+  colorDistanceLab,
+  colorDistanceHint,
+  colorDistanceLabel,
+  largeColorDifference,
+  isValidHex,
+  normalizeHex,
+} from '@shared/colorUtils';
 import { userGuide } from '@shared/guidance';
 import type { Brand, FilamentSpec, SpoolItem, ThreeMfAnalysis } from '@shared/types';
 import { extractDominantColors, rgbToHex } from '../imageColors';
@@ -104,8 +111,7 @@ export const ModelPaletteView: React.FC<ModelPaletteViewProps> = ({
     return pool
       .map((spec) => {
         const dist = colorDistanceLab(hex, spec.colorHex);
-        const sim = Math.max(0, Math.round(100 - dist));
-        return { spec, dist, sim };
+        return { spec, dist };
       })
       .sort((a, b) => a.dist - b.dist)
       .slice(0, limit);
@@ -601,7 +607,7 @@ export const ModelPaletteView: React.FC<ModelPaletteViewProps> = ({
               {slots.map((slot) => {
                 const target = slot.targetSpecId ? specMap.get(slot.targetSpecId) : undefined;
                 const inv = target ? inventoryBySpec.get(target.id) : undefined;
-                const sim = target ? colorSimilarityPct(slot.colorHex, target.colorHex) : null;
+                const distance = target ? colorDistanceLab(slot.colorHex, target.colorHex) : null;
                 const top = suggested.get(slot.id) ?? [];
                 const total = demand.find((d) => d.id === target?.id);
                 return (
@@ -663,16 +669,19 @@ export const ModelPaletteView: React.FC<ModelPaletteViewProps> = ({
                             ))}
                         </div>
                       </div>
-                      {sim !== null && (
+                      {distance !== null && (
                         <div className="shrink-0 text-right text-xs text-dim">
-                          <span className={sim < 60 ? 'text-warn' : ''}>
-                            {sim < 60 ? '色差较大' : '色值接近'}
+                          <span className={largeColorDifference(distance) ? 'text-warn' : ''}>
+                            {largeColorDifference(distance) ? '请核对颜色' : '越小越接近'}
                           </span>
                           <div
-                            title="按 CIE76 色差估算的相对接近度，实物以打样为准"
-                            className={'num text-base font-medium ' + (sim < 60 ? 'text-warn' : 'text-fg')}
+                            title={colorDistanceHint}
+                            className={
+                              'num text-base font-medium ' +
+                              (largeColorDifference(distance) ? 'text-warn' : 'text-fg')
+                            }
                           >
-                            {sim}%
+                            {colorDistanceLabel(distance)}
                           </div>
                         </div>
                       )}
@@ -686,11 +695,11 @@ export const ModelPaletteView: React.FC<ModelPaletteViewProps> = ({
                       <p className="mt-1 pl-[70px] text-xs text-dim">仅供参考，不写入模型</p>
                     )}
                     <div className="mt-3 flex items-center gap-1.5 pl-[70px]">
-                      {top.map(({ spec, sim: pct }) => (
+                      {top.map(({ spec, dist }) => (
                         <button
                           key={spec.id}
                           type="button"
-                          title={`${spec.series} ${spec.colorName}，接近 ${pct}%`}
+                          title={`${spec.series} ${spec.colorName}，${colorDistanceLabel(dist)}`}
                           aria-label={`改用 ${spec.colorName}`}
                           aria-pressed={spec.id === slot.targetSpecId}
                           onClick={() => setTarget(slot.id, spec.id)}
@@ -853,7 +862,7 @@ export const ModelPaletteView: React.FC<ModelPaletteViewProps> = ({
                         <span className="text-dim">保留原色</span>
                       )}
                     </div>
-                    {target && colorSimilarityPct(original.colorHex, target.colorHex) < 60 && (
+                    {target && largeColorDifference(colorDistanceLab(original.colorHex, target.colorHex)) && (
                       <p className="text-xs text-warn">色差较大，请核对目标颜色。</p>
                     )}
                     {original.preset && (

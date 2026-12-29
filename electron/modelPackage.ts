@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { readTextRecord } from './fileAccess';
 import path from 'node:path';
 import sax, { type QualifiedTag } from 'sax';
 
@@ -12,7 +13,7 @@ function reject(): never {
 
 // 只读取包根目录的两个 OPC 清单。不解析外部实体，也不打开 Target 指向的地址。
 function readManifest(file: string, root: string, ns: string, visit: (tag: QualifiedTag) => void) {
-  if (fs.statSync(file).size > 2 * 1024 * 1024) reject();
+  const { text } = readTextRecord(file, 2 * 1024 * 1024, invalid);
   const options = { xmlns: true, strictEntities: true };
   const xml = sax.parser(true, options);
   let depth = 0;
@@ -29,7 +30,7 @@ function readManifest(file: string, root: string, ns: string, visit: (tag: Quali
   xml.onclosetag = () => {
     depth--;
   };
-  xml.write(fs.readFileSync(file, 'utf8')).close();
+  xml.write(text).close();
   if (!found || depth) reject();
 }
 
