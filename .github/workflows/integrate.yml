@@ -3,13 +3,10 @@ on:
   workflow_run:
     workflows: [Verify, Review signal]
     types: [completed]
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft, labeled, unlabeled, edited]
   workflow_dispatch:
 permissions: {}
 concurrency:
-  group: integrate-${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha || github.run_id }}
+  group: integrate-${{ github.event.workflow_run.head_sha || github.run_id }}
   cancel-in-progress: false
 
 jobs:

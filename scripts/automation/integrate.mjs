@@ -122,10 +122,7 @@ async function main() {
     )
   )
     return;
-  if (event.pull_request) {
-    if (event.pull_request.base.ref === 'main') await integrate(event.pull_request.number);
-    return;
-  }
+  if (!run && process.env.GITHUB_EVENT_NAME !== 'workflow_dispatch') return;
   const pulls = await list('/pulls?base=main&state=open');
   const relevant = pulls.filter(
     (pr) => !run || run.pull_requests?.some((x) => x.number === pr.number) || pr.head.sha === run.head_sha,
