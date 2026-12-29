@@ -62,11 +62,11 @@ let request = VNRecognizeTextRequest { req, err in
 request.recognitionLevel = .accurate
 request.usesLanguageCorrection = true
 request.recognitionLanguages = ["zh-Hans", "en-US"]
-// 品牌和材质不是词典里的词，不提示的话会被“纠正”成别的
+// 品牌、材质和部分色名不是词典里的词，不提示的话会被“纠正”成别的
 request.customWords = [
     "Bambu", "SUNLU", "eSUN", "JAYO", "R3D", "Creality", "CaiLab", "TINMORRY", "Polymaker", "ELEGOO", "Anycubic",
     "Kexcelled", "Overture", "Flashforge", "LANBO", "QEZHU", "PLA", "PLA+", "PETG", "ABS", "ASA", "TPU", "Matte", "Silk",
-    "Marble", "Refill", "RoHS", "GTS", "三绿", "易生", "创想三维", "彩多屋", "大简", "兰博", "天瑞", "七竹", "哑光", "大理石", "丝绸", "净重", "线径",
+    "Marble", "Refill", "RoHS", "GTS", "三绿", "易生", "创想三维", "彩多屋", "大简", "兰博", "天瑞", "七竹", "哑光", "大理石", "丝绸", "净重", "线径", "克莱因蓝",
 ]
 
 let handler = VNImageRequestHandler(url: imageURL, options: [:])

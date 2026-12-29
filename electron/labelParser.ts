@@ -1204,6 +1204,22 @@ export function parseThirdPartyLabel(
       pickExact(pool, parts) ||
       pickExact(mine, parts);
     knownCommon = commonFromParts(parts);
+    // 部分 Vision 版本把“莱”读成“菜”。只在完整颜色字段与明确的品牌、材质和
+    // 当前系列相符时给出唯一候选。保留原始读数，不能借用正确拼写的入库记忆。
+    if (
+      !hit &&
+      !knownCommon &&
+      found &&
+      explicitMaterial &&
+      !brandConflict &&
+      !codeConflict &&
+      colorField.replace(/\s/g, '') === '克菜因蓝'
+    ) {
+      const suggestions = pool.filter((s) => s.colorName === '克莱因蓝');
+      if (suggestions.length === 1 && (!printedCode || codeKey(suggestions[0].colorCode) === printedCode)) {
+        hit = suggestions[0];
+      }
+    }
     matchedColorText = colorField;
   } else if (signals.cnColorFromWeightLine || signals.enColorFromCodeLine) {
     // 结构化颜色行（如 “哑光大理石- 1KG（N.W.）” + “Matte Marble 040”，其中 040 是款号非色名）
