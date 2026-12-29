@@ -730,7 +730,19 @@ function safeRmDir(dirPath) {
   fs.rmSync(dirPath, { recursive: true, force: true });
 }
 
+// 手机网页按 CSS 像素验收。macOS 可能把原生窗口裁至可用桌面高度，
+// 横屏切回竖屏时直接调整网页视口，并核对应用实际看到的尺寸。
+async function setPhoneViewport(page, width, height) {
+  await page.setViewportSize({ width, height });
+  await page.waitForFunction(
+    ([w, h]) => window.innerWidth === w && window.innerHeight === h,
+    [width, height],
+    { timeout: 4000 },
+  );
+}
+
 module.exports = {
+  setPhoneViewport,
   assertFriendlyChineseError,
   buildColoredThreeMf,
   clearShellOpenPathCalls,

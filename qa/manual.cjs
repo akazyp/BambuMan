@@ -1,8 +1,8 @@
 const assert = require('node:assert/strict');
+const { setPhoneViewport } = require('./helpers.cjs');
 module.exports = async ({
   phonePage: p,
   desktopPage: d,
-  electronApp,
   takeShot,
   getDesktopState,
   waitForSpoolCount,
@@ -33,17 +33,7 @@ module.exports = async ({
     assert.equal(st.labelMemory.length, 0);
     return st;
   }
-  const win = await electronApp.browserWindow(p);
-  const size = async (width, height) => {
-    await win.evaluate(
-      (w, dims) => {
-        w.setResizable(true);
-        w.setContentSize(...dims);
-      },
-      [width, height],
-    );
-    await p.waitForFunction(([w, h]) => innerWidth === w && innerHeight === h, [width, height]);
-  };
+  const size = (width, height) => setPhoneViewport(p, width, height);
   await open('g021');
   await shot('02-letter-code');
   await btn(/橙色.*G021/).click();

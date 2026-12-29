@@ -1455,7 +1455,7 @@ function sameDraftColor(a: LabelDraft, b: LabelDraft): boolean {
   return false;
 }
 
-function hasLabelConflict(prev: ParsedLabel, next: ParsedLabel): boolean {
+export function hasLabelConflict(prev: ParsedLabel, next: ParsedLabel): boolean {
   if (prev.codeConflict || next.codeConflict || prev.diameterConflict || next.diameterConflict) return true;
   if (prev.raw.diameterMm && next.raw.diameterMm && prev.raw.diameterMm !== next.raw.diameterMm) return true;
   if (prev.draft.specId && next.draft.specId && prev.draft.specId !== next.draft.specId) {

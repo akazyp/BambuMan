@@ -15,6 +15,7 @@
  */
 
 const assert = require('node:assert/strict');
+const { setPhoneViewport } = require('./helpers.cjs');
 const fs = require('node:fs');
 const net = require('node:net');
 const os = require('node:os');
@@ -604,6 +605,7 @@ async function run() {
 
     phonePage = await phonePagePromise;
     await phonePage.waitForLoadState('domcontentloaded');
+    await setPhoneViewport(phonePage, PHONE_WIDTH, PHONE_HEIGHT);
 
     // 在导航到手机页前注入：
     // 1. 强制拒绝 getUserMedia（绝不触发真实摄像头，同时支持测试相机拒绝指引）
@@ -745,7 +747,6 @@ async function run() {
       await require('./format.cjs')({
         phonePage,
         desktopPage,
-        electronApp,
         takeShot,
         getDesktopState,
         waitForSpoolCount,
@@ -758,7 +759,6 @@ async function run() {
       await require('./quick.cjs')({
         phonePage,
         desktopPage,
-        electronApp,
         takeShot,
         getDesktopState,
         waitForSpoolCount,
@@ -771,7 +771,6 @@ async function run() {
       await require('./manual.cjs')({
         phonePage,
         desktopPage,
-        electronApp,
         takeShot,
         getDesktopState,
         waitForSpoolCount,

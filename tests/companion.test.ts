@@ -227,7 +227,14 @@ test('手机服务只发布移动入口及其依赖，拒绝旧会话、网址�
   assert.equal((await closed)[0], 4001);
   assert.equal(server.getStatus().certificateFingerprint, undefined);
   const status = await server.start('127.0.0.1');
-  const request = (target: string, headers: Record<string, string> = {}) =>
+  // This trust store belongs only to this temporary server. A client without it must fail.
+  const localAgent = new https.Agent({ ca, keepAlive: false });
+  t.after(() => localAgent.destroy());
+  const request = (
+    target: string,
+    headers: Record<string, string> = {},
+    agent: https.Agent | false = localAgent,
+  ) =>
     new Promise<number>((resolve, reject) => {
       const req = https.get(
         {
@@ -237,8 +244,7 @@ test('手机服务只发布移动入口及其依赖，拒绝旧会话、网址�
           port: status.port,
           path: target,
           headers,
-          agent: false,
-          ca,
+          agent,
         },
         (res) => {
           res.resume();
@@ -247,6 +253,9 @@ test('手机服务只发布移动入口及其依赖，拒绝旧会话、网址�
       );
       req.on('error', reject);
     });
+  await assert.rejects(request('/mobile.html', {}, false), {
+    code: 'DEPTH_ZERO_SELF_SIGNED_CERT',
+  });
   for (const target of ['/mobile.html', '/assets/phone.js', '/assets/phone.css', '/assets/shared-123.js'])
     assert.equal(await request(target), 200);
   for (const target of ['/index.html', '/assets/app.js', '/entries.json', '/tls/', '/src/desktop/App.tsx'])
