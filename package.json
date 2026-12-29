@@ -1,0 +1,155 @@
+{
+  "name": "bambuman",
+  "productName": "BambuMan",
+  "version": "1.2.0",
+  "private": true,
+  "description": "3D 打印耗材管理工具，支持拓竹 AMS 自动同步",
+  "main": "dist-electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "build:electron": "node scripts/build-electron.mjs && node scripts/build-ocr.mjs",
+    "build:web": "vite build",
+    "build": "npm run build:web && npm run build:electron",
+    "dev": "npm run build && concurrently -k \"vite --host 127.0.0.1 --port 5173 --strictPort\" \"wait-on http://127.0.0.1:5173 && VITE_DEV_SERVER_URL=http://127.0.0.1:5173 node scripts/dev-shell.cjs\"",
+    "start": "npm run build && node scripts/dev-shell.cjs",
+    "dev:prepare": "node scripts/dev-shell.cjs --prepare",
+    "typecheck": "tsc --noEmit",
+    "test:smoke": "tsx scripts/smoke-test.ts",
+    "sync:bambu": "node scripts/sync-bambu-catalog.mjs",
+    "package:mac": "npm test && npm run dist:mac",
+    "icon": "electron scripts/make-icon.cjs",
+    "test:regression": "tsx --test tests/*.test.ts",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write \"electron/**/*.ts\" \"src/**/*.{ts,tsx,css}\" \"tests/**/*.{ts,mjs}\" \"scripts/**/*.{ts,cjs,mjs}\" \"qa/*.cjs\" \"build/*.cjs\" vite.config.ts eslint.config.mjs",
+    "format:check": "prettier --check \"electron/**/*.ts\" \"src/**/*.{ts,tsx,css}\" \"tests/**/*.{ts,mjs}\" \"scripts/**/*.{ts,cjs,mjs}\" \"qa/*.cjs\" \"build/*.cjs\" vite.config.ts eslint.config.mjs",
+    "check:public": "node scripts/check-public.mjs",
+    "check:licenses": "node scripts/dependency-notices.mjs --check",
+    "test:automation": "node --test tests/automation/*.test.mjs",
+    "test:ui": "node scripts/qa.mjs",
+    "test:ui:all": "node scripts/qa.mjs --all",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run check:licenses && npm run test:automation && npm run test:regression",
+    "test": "npm run check && npm run build && npm run test:smoke",
+    "dist:mac": "electron-builder --mac --publish never",
+    "verify:mac": "node scripts/verify-mac.mjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "sax": "1.8.1",
+    "ws": "^8.18.0",
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electron/asar": "4.3.4",
+    "@eslint/js": "10.0.1",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/sax": "1.2.7",
+    "@types/three": "^0.188.0",
+    "@types/ws": "^8.5.13",
+    "@types/yauzl": "3.4.0",
+    "@types/yazl": "3.3.1",
+    "@vitejs/plugin-react": "6.4.0",
+    "concurrently": "^9.1.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "lucide-react": "^0.468.0",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^4.0.0",
+    "three": "^0.188.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "8.79.0",
+    "vite": "8.4.6",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.bambuman.app",
+    "productName": "BambuMan",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "!**/*.map",
+      "!node_modules/zod/src/**/*",
+      "!node_modules/**/{test,tests,__tests__}/**/*",
+      "THIRD_PARTY_NOTICES.md",
+      "LICENSE",
+      "licenses/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.icns",
+      "minimumSystemVersion": "13.0",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "用来在局域网里读取打印机的 AMS 状态，以及让手机扫码入库。",
+        "CFBundleDevelopmentRegion": "zh_CN"
+      },
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "electronLanguages": [
+      "zh_CN",
+      "en"
+    ],
+    "asarUnpack": [
+      "dist-electron/bambu-ocr",
+      "dist-electron/model-worker.cjs",
+      "THIRD_PARTY_NOTICES.md",
+      "LICENSE",
+      "licenses/**/*"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "afterPack": "scripts/adhoc-sign.cjs"
+  },
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=24.12 <25",
+    "npm": ">=11"
+  },
+  "overrides": {
+    "semver@>=7 <7.8.6": "7.8.6",
+    "minimatch@>=7 <11.0.8": "11.0.30",
+    "tar@7": "8.2.3"
+  },
+  "author": "BambuMan contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akazyp/BambuMan.git"
+  },
+  "homepage": "https://github.com/akazyp/BambuMan",
+  "bugs": {
+    "url": "https://github.com/akazyp/BambuMan/issues"
+  },
+  "packageManager": "npm@11.20.0",
+  "allowScripts": {
+    "electron-winstaller": false,
+    "fsevents": false,
+    "esbuild": false
+  }
+}

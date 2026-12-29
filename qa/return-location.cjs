@@ -1,0 +1,107 @@
+'use strict';
+const assert = require('node:assert/strict');
+
+module.exports = async ({ phonePage: m, desktopPage: d, takeShot, getDesktopState, assertNoOverflow }) => {
+  const errors = [];
+  for (const page of [m, d]) {
+    page.setDefaultTimeout(5500);
+    page.on('pageerror', (e) => errors.push(e.message));
+  }
+  const btn = (p, name) => p.getByRole('button', { name, exact: typeof name === 'string' });
+  const nav = (name) => btn(d.locator('aside nav'), name).click();
+  const shot = async (p, name) => {
+    await p.evaluate(() =>
+      Promise.allSettled(
+        document
+          .getAnimations()
+          .filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime))
+          .map((a) => a.finished),
+      ),
+    );
+    await assertNoOverflow(p, name);
+    await takeShot(p, name + '.png');
+  };
+  const check = async (code, location, returnLocation) => {
+    await d.waitForFunction(
+      async ({ code, location, returnLocation }) => {
+        const r = (await window.bambuApi.getState()).spools.find((s) => s.specId === 'bambu-' + code);
+        return r?.location === location && r.returnLocation === returnLocation;
+      },
+      { code, location, returnLocation },
+      { timeout: 4800, polling: 120 },
+    );
+  };
+  const shelf = '耗材货架',
+    box = '1号防潮箱',
+    box2 = '2号防潮箱',
+    slot = 'AMS 槽位 2';
+  const modal = m.getByRole('dialog');
+  const openPhone = async () => {
+    await btn(m, '打印机').click();
+    await btn(modal, /^AMS 1-2/).waitFor();
+  };
+  const phoneShelf = modal.getByLabel('取下后放到');
+  await d.evaluate(async () => {
+    const api = window.bambuApi;
+    await api.addSpool({ specId: 'bambu-10200', status: 'opened', remainingG: 500, location: '1号防潮箱' });
+    await api.addSpool({ specId: 'bambu-16401', status: 'opened', remainingG: 835, location: '2号防潮箱' });
+  });
+  await d.reload();
+  await nav('收纳');
+  await d
+    .locator('[data-location="1号防潮箱"] button[draggable=true]')
+    .dragTo(d.locator('[data-feed="AMS 槽位 2"]'));
+  await check('10200', slot, box);
+  await nav('打印机');
+  await btn(d, /AMS 槽位 2 红色/).click();
+  const home = d.getByLabel('下机放回', { exact: true });
+  assert.equal(await home.inputValue(), box);
+  await shot(d, '02-在机料卷');
+  await home.selectOption(shelf);
+  await check('10200', slot, shelf);
+  await d.keyboard.press('Escape');
+  await btn(d, '换一卷关联').click();
+  await btn(d.getByRole('dialog'), /橙黄色/).click();
+  assert.equal(await d.getByLabel('取下后放到').inputValue(), shelf);
+  await shot(d, '03-电脑换卷');
+  await btn(d, '确认更换').click();
+  await check('10200', shelf, undefined);
+  await check('16401', slot, box2);
+  await openPhone();
+  await btn(modal, '取下').click();
+  assert.equal(await phoneShelf.inputValue(), box2);
+  await shot(m, '04-手机取下');
+  await btn(modal, '确认取下').click();
+  await check('16401', box2, undefined);
+  await modal.waitFor({ state: 'hidden' });
+  await openPhone();
+  await btn(modal, /^AMS 1-2/).click();
+  await btn(modal, /PLA Basic.*红色/).click();
+  await btn(modal, '确认关联').click();
+  await check('10200', slot, shelf);
+  await modal.waitFor({ state: 'hidden' });
+  await openPhone();
+  await btn(modal, '更换').click();
+  await btn(modal, /PLA Lite.*橙黄色/).click();
+  assert.equal(await phoneShelf.inputValue(), shelf);
+  await shot(m, '05-手机换卷');
+  await phoneShelf.selectOption(box);
+  await btn(modal, '确认更换').click();
+  await check('10200', box, undefined);
+  await check('16401', slot, box2);
+  await btn(d, /AMS 槽位 2 橙黄色/).click();
+  assert.equal(await home.inputValue(), box2);
+  await btn(d, '取下').click();
+  await check('16401', box2, undefined);
+  await d.keyboard.press('Escape');
+  await nav('收纳');
+  await d.locator('[data-location="1号防潮箱"] button[draggable=true]').waitFor();
+  await d.locator('[data-location="2号防潮箱"] button[draggable=true]').waitFor();
+  assert.equal(await d.locator('[data-location="未分配"] button[draggable=true]').count(), 0);
+  await shot(d, '06-两卷归位');
+  assert.deepEqual((await getDesktopState(d)).spools.map((s) => s.remainingG).sort(), [500, 835]);
+  assert.deepEqual(errors, []);
+  console.log(
+    'RETURN UI PASS: drag, home edit, desktop and mobile replacement, manual choice, both rolls returned',
+  );
+};

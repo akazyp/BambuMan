@@ -1,0 +1,409 @@
+@import 'tailwindcss' source('.');
+
+@theme {
+  --color-stage: #0c0d0f;
+  --color-panel: #131417;
+  --color-raised: #1b1d21;
+  --color-lift: #26282d;
+  --color-fg: #f2f3f5;
+  --color-dim: #a9adb5;
+  --color-faint: #989da7;
+  --color-accent: #14c65a;
+  --color-accent-ink: #04210f;
+  --color-warn: #f5a524;
+  --color-danger: #ff6b61;
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #0c0d0f;
+  color: #f2f3f5;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+
+.num {
+  font-family:
+    ui-rounded,
+    'SF Pro Rounded',
+    -apple-system,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.mobile-dialog {
+  top: var(--sheet-offset, 0px);
+  bottom: auto;
+  height: var(--sheet-height, 100dvh);
+}
+
+.mobile-dialog input:not([type='color']) {
+  font-size: 16px;
+}
+.mobile-dialog input {
+  scroll-margin-block: 12px;
+}
+
+@media (max-height: 450px) {
+  .mobile-dialog .a-sheet {
+    max-height: 100%;
+  }
+  .mobile-dialog .manual-sheet {
+    height: 100%;
+  }
+}
+
+/* 隐藏横向芯片滚动条 */
+.no-bar {
+  scrollbar-width: none;
+}
+
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: -2px;
+}
+
+/* 待机时只展示标签上需要对准的字段。横屏优先保留开相机入口。 */
+@media (max-height: 630px) {
+  .label-guide {
+    display: none;
+  }
+}
+
+/* 2D 料卷（与桌面端 SpoolGlyph 保持一致） */
+.spool {
+  position: relative;
+  display: block;
+  flex: none;
+  border-radius: 50%;
+}
+
+.spool svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.spool circle {
+  transition:
+    r 420ms var(--ease-out-soft),
+    stroke-width 420ms var(--ease-out-soft),
+    stroke 260ms;
+}
+
+.spool-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: var(--gloss);
+  background: conic-gradient(
+    from 300deg,
+    transparent 0deg,
+    #fff 32deg,
+    transparent 66deg 180deg,
+    rgb(255 255 255 / 0.65) 212deg,
+    transparent 246deg
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent var(--r0),
+    #000 calc(var(--r0) + 1%) var(--r1),
+    transparent calc(var(--r1) + 1%)
+  );
+}
+
+/* 颜色输入框美化 */
+input[type='color'] {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type='color']::-webkit-color-swatch {
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 9999px;
+}
+
+/* 用可见视口和安全区定位。结果卡片出现、收起时，取景框和送去识别的区域都不动。 */
+.live-stage {
+  position: absolute;
+  z-index: 10;
+  inset-inline: 20px;
+  top: calc(82px + max(10px, env(safe-area-inset-top)));
+  /* 为操作键和一张结果卡留出空间，在高屏上让取景框保持居中。 */
+  bottom: max(calc(50dvh - 154px), calc(272px + max(14px, env(safe-area-inset-bottom))));
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.live-controls {
+  margin-top: auto;
+  /* 长色号、位置或提示换行时让操作区内部滚动，取景框不被顶起或覆盖。 */
+  max-height: calc(264px + max(14px, env(safe-area-inset-bottom)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .live-stage {
+    left: max(16px, env(safe-area-inset-left));
+    right: max(50vw, 320px);
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .live-controls {
+    width: max(50%, 320px);
+    align-self: flex-end;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+}
+
+/* 扫描线与弹层动效 */
+@keyframes scan-line-move {
+  0% {
+    top: 8%;
+    opacity: 0.2;
+  }
+  50% {
+    top: 88%;
+    opacity: 1;
+  }
+  100% {
+    top: 8%;
+    opacity: 0.2;
+  }
+}
+
+.scan-beam {
+  animation: scan-line-move 2.1s ease-in-out infinite;
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.a-sheet {
+  animation: sheet-up 240ms var(--ease-out-soft) both;
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.a-card {
+  animation: card-pop 200ms var(--ease-out-soft) both;
+}
+
+.quick-add-flight {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #4ade80;
+  color: #062a16;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 40%);
+  animation: quick-add-rise 720ms var(--ease-out-soft) both;
+}
+
+@keyframes quick-add-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -80%) scale(0.7);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-50%, -46px) scale(1.12);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(-50%, -57px);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -76px) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-add-flight {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* 实时取景保留原始裁切范围和底栏高度，扫码成功后四至五个操作并排。 */
+.result-short {
+  display: none;
+}
+.live-controls .result-actions:has(button) {
+  display: flex;
+  gap: 5px;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.live-controls .result-actions > div {
+  display: contents;
+}
+.live-controls .result-actions button {
+  flex: 1 1 auto;
+  gap: 3px;
+  padding-inline: 3px;
+  white-space: nowrap;
+}
+.live-controls .result-full {
+  display: none;
+}
+.live-controls .result-short {
+  display: inline;
+}
+.live-controls .result-actions:has(button:nth-child(3)) button svg:not(.animate-spin) {
+  display: none;
+}
+@media (max-width: 360px), (max-height: 540px) {
+  .live-controls .result-actions button svg:not(.animate-spin) {
+    display: none;
+  }
+}
+
+/* 核对页保留输入框，把较长的目录选择器留给需要改动的字段。 */
+.confirm-field {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 9px;
+  background: var(--color-stage);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+.confirm-field:has([aria-invalid='true']) {
+  box-shadow: 0 0 0 1px var(--color-warn);
+}
+.confirm-field:focus-within {
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.confirm-field input:not([type='color']) {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding-inline: 11px;
+  outline: none;
+}
+.confirm-field input[type='color'] {
+  width: 44px;
+  height: 44px;
+  padding: 6px;
+  background: none;
+}
+.confirm-field button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  min-height: 44px;
+  border-radius: 8px;
+  padding-inline: 12px;
+  color: var(--color-fg);
+  font-size: 13px;
+  background: var(--color-lift);
+}
+.confirm-field button[aria-expanded='true'] {
+  background: #133522;
+  color: #7bee9e;
+}
+.confirm-choices {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px;
+  scrollbar-width: none;
+}
+.confirm-choices button {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding-inline: 12px;
+  border-radius: 8px;
+  background: var(--color-lift);
+  color: var(--color-fg);
+  font-size: 13px;
+}
+.confirm-choices button[aria-pressed='true'] {
+  color: #04210f;
+  background: var(--color-accent);
+  font-weight: 600;
+}
+.mobile-dialog :focus-visible:not(input) {
+  outline: 2px solid #8df3ac;
+  outline-offset: -2px;
+}
+.mobile-dialog[tabindex='-1'] {
+  outline: none;
+}
+@media (max-height: 440px) {
+  .confirm-sheet > :first-child {
+    padding-block: 4px;
+  }
+  .confirm-sheet > :last-child {
+    padding-block: 5px;
+  }
+}

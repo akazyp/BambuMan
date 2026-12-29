@@ -1,0 +1,69 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-electron/
+release/
+dev-app/
+
+# 开发验收与临时文件
+/qa/*
+!/qa/*.cjs
+/qa/export-management-preview.cjs
+/qa/management-extra.cjs
+/qa/printer-lan.cjs
+/docs/*
+!/docs/*.md
+/docs/标签与设备场景.md
+!/docs/screenshots/
+/coverage/
+/*.dmg
+/.vscode/
+tmp/
+*.tmp
+*.tsbuildinfo
+
+# 本地备份与个人用户数据（切勿提交，可能含打印机局域网配置与访问码）
+backup/
+backups/
+user-data.json
+user-data.*.json
+bambuman-db.json
+bambuman-db.*.json
+bambuman-backup-*.json
+*.sqlite
+*.sqlite3
+*.db
+
+# 日志文件
+logs/
+*.log
+npm-debug.log*
+
+# 本地私钥、证书与环境变量
+certs/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.mobileprovision
+openssl.cnf
+.env
+.env.*
+
+# 内部交接文档
+HANDOFF.md
+
+# 系统与编辑器文件
+.DS_Store
+._*
+.idea/
+*.swp
+*~
+
+/private/
+/research/
+/design/
+/src/shared/filamentIncrement.json
+/src/shared/brandCatalogData.json
+/scripts/import-filament-increment.mjs

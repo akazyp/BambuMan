@@ -1,0 +1,28 @@
+name: 报告问题 · Bug report
+description: 用临时库存复现错误，并说明预期行为
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: 请勿上传个人库存、二维码、打印机标识或访问码。涉及安全问题请先阅读 [SECURITY.md](https://github.com/akazyp/BambuMan/blob/main/SECURITY.md)。
+  - type: input
+    id: version
+    attributes:
+      label: 应用、系统版本和芯片
+      placeholder: BambuMan 1.2.0，macOS 26，Apple 芯片
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 最短复现步骤
+      description: 说明起始状态、操作顺序和复现频率。如涉及打印机，请写型号和固件版本即可。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 实际结果与预期结果
+      description: 如有必要可附使用示例库存截取的图片。
+    validations:
+      required: true

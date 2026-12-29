@@ -1,0 +1,37 @@
+name: Integrate
+on:
+  workflow_run:
+    workflows: [Verify, Review signal]
+    types: [completed]
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft, labeled, unlabeled, edited]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: integrate-${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  policy:
+    if: >-
+      github.repository == 'akazyp/BambuMan' && github.ref == 'refs/heads/main' &&
+      github.ref_protected &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.event != 'push')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+      statuses: write
+    steps:
+      # Always use trusted main. Never check out a PR, install packages, or load any PR artifact here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          sparse-checkout: scripts/automation
+      - run: node scripts/automation/integrate.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

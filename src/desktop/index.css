@@ -1,0 +1,451 @@
+@import 'tailwindcss' source('.');
+
+@theme {
+  --color-stage: #101113;
+  --color-panel: #17191c;
+  --color-raised: #202226;
+  --color-lift: #26282d;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-2: rgb(255 255 255 / 0.16);
+  --color-fg: #f2f3f5;
+  --color-dim: #a9adb5;
+  --color-faint: #9398a1;
+  --color-accent: #14c65a;
+  --color-accent-ink: #04210f;
+  --color-warn: #f5a524;
+  --color-danger: #ff6b61;
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--color-stage);
+  color: var(--color-fg);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow: hidden;
+  user-select: none;
+}
+
+input,
+textarea,
+pre,
+.selectable {
+  user-select: text;
+}
+
+button:not(:disabled),
+select,
+summary {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+[role='dialog']:focus-visible,
+.field:focus-visible,
+.command-search:focus-visible {
+  outline: none;
+}
+
+input[class*='bg-transparent']:not(.command-search):focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: rgb(20 198 90 / 0.35);
+}
+
+.num {
+  font-family:
+    ui-rounded,
+    'SF Pro Rounded',
+    -apple-system,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag,
+.app-drag button,
+.app-drag input,
+.app-drag select,
+.app-drag label {
+  -webkit-app-region: no-drag;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.14);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(255 255 255 / 0.28);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- 表单 ---------- */
+
+@layer components {
+  .field {
+    width: 100%;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 6px;
+    border: 1px solid var(--color-line);
+    background: rgb(255 255 255 / 0.04);
+    color: var(--color-fg);
+    font-size: 13px;
+    outline: none;
+    transition:
+      border-color 150ms,
+      background 150ms;
+  }
+
+  .field::placeholder {
+    color: var(--color-faint);
+  }
+
+  .field:hover {
+    border-color: var(--color-line-2);
+  }
+
+  .field:focus {
+    border-color: var(--color-accent);
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  select.field {
+    appearance: none;
+    padding-right: 28px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23a9adb5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+
+  select.field option {
+    background: var(--color-raised);
+  }
+}
+
+input[type='number']::-webkit-inner-spin-button {
+  display: none;
+}
+
+input[type='color'] {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type='color']::-webkit-color-swatch {
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 7px;
+}
+
+/* 滑杆：--v 为 0-100 的进度，--c 为填充色 */
+.slider {
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  border-radius: 4px;
+  outline-offset: 3px;
+  cursor: ew-resize;
+  border: 1px solid var(--color-line-2);
+  background: linear-gradient(
+    90deg,
+    var(--c, var(--color-accent)) calc(var(--v) * 1%),
+    rgb(255 255 255 / 0.05) calc(var(--v) * 1%)
+  );
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 4px;
+  height: 24px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(0 0 0 / 0.45);
+}
+
+/* ---------- 2D 料卷 ---------- */
+
+.spool {
+  position: relative;
+  display: block;
+  flex: none;
+  border-radius: 50%;
+}
+
+.spool svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.spool circle {
+  transition:
+    r 500ms var(--ease-out-soft),
+    stroke-width 500ms var(--ease-out-soft),
+    stroke 300ms;
+}
+
+.spool-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: var(--gloss);
+  background: conic-gradient(
+    from 300deg,
+    transparent 0deg,
+    #fff 32deg,
+    transparent 66deg 180deg,
+    rgb(255 255 255 / 0.65) 212deg,
+    transparent 246deg
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent var(--r0),
+    #000 calc(var(--r0) + 1%) var(--r1),
+    transparent calc(var(--r1) + 1%)
+  );
+}
+
+/* ---------- 色片质感 ---------- */
+
+/* 黑色和深色：亮描边加左上反光，颜色本身不变，但不会融进背景 */
+.swatch-dark {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.42);
+}
+
+.swatch-dark::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.26), transparent 42%);
+}
+
+.fin-silk,
+.fin-metallic {
+  background-image: linear-gradient(
+    115deg,
+    transparent 22%,
+    rgb(255 255 255 / 0.5) 44%,
+    transparent 60%,
+    rgb(0 0 0 / 0.18)
+  );
+}
+
+.fin-sparkle {
+  background-image:
+    radial-gradient(var(--speck, #fff) 0.8px, transparent 1.2px),
+    radial-gradient(color-mix(in srgb, var(--speck, #fff) 60%, transparent) 0.7px, transparent 1px);
+  background-size:
+    11px 11px,
+    7px 7px;
+  background-position:
+    0 0,
+    4px 3px;
+}
+
+.fin-marble {
+  background-image:
+    radial-gradient(var(--speck) 1.1px, transparent 1.6px),
+    radial-gradient(var(--speck) 0.7px, transparent 1.1px);
+  background-size:
+    11px 13px,
+    7px 6px;
+  background-position:
+    1px 2px,
+    5px 4px;
+}
+
+.fin-wood {
+  background-image: repeating-linear-gradient(
+    94deg,
+    transparent 0 3px,
+    color-mix(in srgb, var(--speck) 70%, transparent) 4px 5px,
+    transparent 6px 9px
+  );
+}
+
+.fin-translucent {
+  background-image: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.32),
+    transparent 45%,
+    rgb(255 255 255 / 0.16)
+  );
+}
+
+.fin-cf,
+.fin-gf {
+  background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.13) 0 1px, transparent 1px 4px);
+}
+
+.fin-glow {
+  box-shadow: inset 0 0 12px rgb(255 255 255 / 0.6);
+}
+
+/* ---------- 动效 ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.a-rise {
+  animation: rise 190ms var(--ease-out-soft) both;
+}
+
+.a-fade {
+  animation: fade 220ms ease-out both;
+}
+
+.a-slide {
+  animation: slide-in 220ms var(--ease-out-soft) both;
+}
+
+.a-pop {
+  animation: pop 160ms var(--ease-out-soft) both;
+}
+
+.a-flow {
+  animation: flow-dash 900ms linear infinite;
+}
+
+.a-spin {
+  animation: spin-slow 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* 相邻色片保持原位，细线指示选中或正在预览的颜色。 */
+.catalog-chip:hover > span:first-child,
+.catalog-chip:focus-visible > span:first-child {
+  outline: 1px solid var(--color-fg);
+  outline-offset: 1px;
+}
+
+/* 色墙向上滚动时，在筛选栏下方淡出 */
+.wall-mask {
+  mask-image: linear-gradient(transparent 98px, #000 122px);
+}
+
+/* 库存底边有色带，回执放在上方空隙。 */
+body:has([aria-label='耗材料卷展示区']) .toasts {
+  bottom: 158px;
+}
+
+/* 有弹窗时提示条移到顶部，不挡住弹窗底部的按钮 */
+body:has([role='dialog']) .toasts {
+  position: fixed;
+  z-index: 60;
+  padding: 0;
+  top: 16px;
+  bottom: auto;
+  left: 100px;
+  align-items: flex-start;
+}
+
+/* 点按文字或数字编辑。只读名称不使用此样式。 */
+button.editable-value {
+  max-width: 100%;
+  text-decoration: underline dotted rgb(255 255 255 / 28%);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  border-radius: 3px;
+}
+button.editable-value:hover,
+button.editable-value:focus-visible {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}

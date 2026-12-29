@@ -1,0 +1,3786 @@
+[
+  {
+    "code": "10100",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "玉石白",
+    "en": "Jade White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10101",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10102",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "银色",
+    "en": "Silver",
+    "colors": [
+      "#A6A9AA"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10103",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#8E9089"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10104",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "浅灰",
+    "en": "Light Gray",
+    "colors": [
+      "#D1D3D5"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10105",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "深灰",
+    "en": "Dark Gray",
+    "colors": [
+      "#545454"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10200",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "红色",
+    "en": "Red",
+    "colors": [
+      "#C12E1F"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10201",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "杏色",
+    "en": "Beige",
+    "colors": [
+      "#F7E6DE"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10202",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "品红",
+    "en": "Magenta",
+    "colors": [
+      "#EC008C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10203",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "粉色",
+    "en": "Pink",
+    "colors": [
+      "#F55A74"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10204",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "桃红色",
+    "en": "Hot Pink",
+    "colors": [
+      "#F5547C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10205",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "胭脂红",
+    "en": "Maroon Red",
+    "colors": [
+      "#9D2235"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10300",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "橙色",
+    "en": "Orange",
+    "colors": [
+      "#FF6A13"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10301",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "南瓜橙",
+    "en": "Pumpkin Orange",
+    "colors": [
+      "#FF9016"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10400",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "黄色",
+    "en": "Yellow",
+    "colors": [
+      "#F4EE2A"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10401",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "金色",
+    "en": "Gold",
+    "colors": [
+      "#E4BD68"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10402",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "暖黄色",
+    "en": "Sunflower Yellow",
+    "colors": [
+      "#FEC600"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10501",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "拓竹绿",
+    "en": "Bambu Green",
+    "colors": [
+      "#00AE42"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10502",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "圣诞绿",
+    "en": "Mistletoe Green",
+    "colors": [
+      "#3F8E43"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10503",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "苹果绿",
+    "en": "Bright Green",
+    "colors": [
+      "#BECF00"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10601",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "蓝色",
+    "en": "Blue",
+    "colors": [
+      "#0A2989"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10602",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "蓝灰",
+    "en": "Blue Gray",
+    "colors": [
+      "#5B6579"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10603",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "青色",
+    "en": "Cyan",
+    "colors": [
+      "#0086D6"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10604",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "钴蓝色",
+    "en": "Cobalt Blue",
+    "colors": [
+      "#0056B8"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10605",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "松石绿",
+    "en": "Turquoise",
+    "colors": [
+      "#00B1B7"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10700",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "紫色",
+    "en": "Purple",
+    "colors": [
+      "#5E43B7"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10701",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "绀紫色",
+    "en": "Indigo Purple",
+    "colors": [
+      "#482960"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10800",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "棕色",
+    "en": "Brown",
+    "colors": [
+      "#9D432C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10801",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "青铜",
+    "en": "Bronze",
+    "colors": [
+      "#847D48"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10802",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "可可棕",
+    "en": "Cocoa Brown",
+    "colors": [
+      "#6F5034"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "10900",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "蓝白渐变",
+    "en": "Arctic Whisper",
+    "colors": [
+      "#9CDBD9",
+      "#FFFFFF"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "10901",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "红白渐变",
+    "en": "Solar Breeze",
+    "colors": [
+      "#E94B3C",
+      "#FFFFFF"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "10902",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "蓝绿渐变",
+    "en": "Ocean to Meadow",
+    "colors": [
+      "#307FE2",
+      "#54FF9B"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "10903",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "霞光粉",
+    "en": "Pink Citrus",
+    "colors": [
+      "#F78F77",
+      "#E4505A"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "10904",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "青柠绿",
+    "en": "Mint Lime",
+    "colors": [
+      "#B6FF43",
+      "#4EC939"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "10905",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "泡泡紫",
+    "en": "Blueberry Bubblegum",
+    "colors": [
+      "#6FCAEF",
+      "#8573DD"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "10906",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "日落橙",
+    "en": "Dusk Glare",
+    "colors": [
+      "#CE4406",
+      "#ED9558"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "10907",
+    "filaId": "GFA00",
+    "series": "PLA Basic",
+    "zh": "多巴胺（粉蓝渐变）",
+    "en": "Cotton Candy Cloud",
+    "colors": [
+      "#E7C1D5",
+      "#8EC9E9"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "11100",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "象牙白",
+    "en": "Ivory White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11101",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "炭黑",
+    "en": "Charcoal",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11102",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "岩石灰",
+    "en": "Ash Gray",
+    "colors": [
+      "#9B9EA0"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11103",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "骨白",
+    "en": "Bone White",
+    "colors": [
+      "#CBC6B8"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11104",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "枪灰色",
+    "en": "Nardo Gray",
+    "colors": [
+      "#757575"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11200",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "猩红",
+    "en": "Scarlet Red",
+    "colors": [
+      "#DE4343"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11201",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "樱花粉",
+    "en": "Sakura Pink",
+    "colors": [
+      "#E8AFCF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11202",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "暗夜红",
+    "en": "Dark Red",
+    "colors": [
+      "#BB3D43"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11203",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "砖红色",
+    "en": "Terracotta",
+    "colors": [
+      "#B15533"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11204",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "莓果紫",
+    "en": "Plum",
+    "colors": [
+      "#950051"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11300",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "橘橙",
+    "en": "Mandarin Orange",
+    "colors": [
+      "#F99963"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11400",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "柠檬黄",
+    "en": "Lemon Yellow",
+    "colors": [
+      "#F7D959"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11401",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "沙漠黄",
+    "en": "Desert Tan",
+    "colors": [
+      "#E8DBB7"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11500",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "草绿",
+    "en": "Grass Green",
+    "colors": [
+      "#61C680"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11501",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "暗夜绿",
+    "en": "Dark Green",
+    "colors": [
+      "#68724D"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11502",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "果绿色",
+    "en": "Apple Green",
+    "colors": [
+      "#C2E189"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11600",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "海蓝",
+    "en": "Marine Blue",
+    "colors": [
+      "#0078BF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11601",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "冰蓝",
+    "en": "Ice Blue",
+    "colors": [
+      "#A3D8E1"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11602",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "暗夜蓝",
+    "en": "Dark Blue",
+    "colors": [
+      "#042F56"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11603",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "天蓝色",
+    "en": "Sky Blue",
+    "colors": [
+      "#56B7E6"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11700",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "丁香紫",
+    "en": "Lilac Purple",
+    "colors": [
+      "#AE96D4"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11800",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "拿铁褐",
+    "en": "Latte Brown",
+    "colors": [
+      "#D3B7A7"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11801",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "暗夜棕",
+    "en": "Dark Brown",
+    "colors": [
+      "#7D6556"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11802",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "深棕色",
+    "en": "Dark Chocolate",
+    "colors": [
+      "#4D3324"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "11803",
+    "filaId": "GFA01",
+    "series": "PLA Matte",
+    "zh": "沙棕色",
+    "en": "Caramel",
+    "colors": [
+      "#AE835B"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12100",
+    "filaId": "GFA09",
+    "series": "PLA Tough",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#F9F7F4"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12101",
+    "filaId": "GFA09",
+    "series": "PLA Tough",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#25282A"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12102",
+    "filaId": "GFA09",
+    "series": "PLA Tough",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#515A6C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12103",
+    "filaId": "GFA09",
+    "series": "PLA Tough",
+    "zh": "银色",
+    "en": "Silver",
+    "colors": [
+      "#898D8D"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12104",
+    "filaId": "GFA10",
+    "series": "PLA Tough+",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12105",
+    "filaId": "GFA10",
+    "series": "PLA Tough+",
+    "zh": "浅灰色",
+    "en": "Gray",
+    "colors": [
+      "#AFB1AE"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12106",
+    "filaId": "GFA10",
+    "series": "PLA Tough+",
+    "zh": "银色",
+    "en": "Silver",
+    "colors": [
+      "#959698"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12107",
+    "filaId": "GFA10",
+    "series": "PLA Tough+",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12200",
+    "filaId": "GFA09",
+    "series": "PLA Tough",
+    "zh": "朱砂红",
+    "en": "Vermilion Red",
+    "colors": [
+      "#DD3C22"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12300",
+    "filaId": "GFA09",
+    "series": "PLA Tough",
+    "zh": "橙色",
+    "en": "Orange",
+    "colors": [
+      "#FF7F41"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12301",
+    "filaId": "GFA10",
+    "series": "PLA Tough+",
+    "zh": "橙色",
+    "en": "Orange",
+    "colors": [
+      "#DC3A27"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12400",
+    "filaId": "GFA09",
+    "series": "PLA Tough",
+    "zh": "黄色",
+    "en": "Yellow",
+    "colors": [
+      "#FEDB00"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12401",
+    "filaId": "GFA10",
+    "series": "PLA Tough+",
+    "zh": "亮黄色",
+    "en": "Yellow",
+    "colors": [
+      "#F4D53F"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12500",
+    "filaId": "GFA09",
+    "series": "PLA Tough",
+    "zh": "松绿",
+    "en": "Pine Green",
+    "colors": [
+      "#00482B"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12600",
+    "filaId": "GFA09",
+    "series": "PLA Tough",
+    "zh": "浅蓝",
+    "en": "Light Blue",
+    "colors": [
+      "#0085AD"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12601",
+    "filaId": "GFA10",
+    "series": "PLA Tough+",
+    "zh": "天蓝色",
+    "en": "Cyan",
+    "colors": [
+      "#009BD8"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "12700",
+    "filaId": "GFA09",
+    "series": "PLA Tough",
+    "zh": "薰衣草紫",
+    "en": "Lavender Blue",
+    "colors": [
+      "#6667AB"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13100",
+    "filaId": "GFA02",
+    "series": "PLA Metal",
+    "zh": "深空灰",
+    "en": "Iron Gray Metallic",
+    "colors": [
+      "#43403D"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13101",
+    "filaId": "GFA08",
+    "series": "PLA Sparkle",
+    "zh": "黑色",
+    "en": "Onyx Black Sparkle",
+    "colors": [
+      "#2D2B28"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13102",
+    "filaId": "GFA08",
+    "series": "PLA Sparkle",
+    "zh": "灰色",
+    "en": "Slate Gray Sparkle",
+    "colors": [
+      "#8E9089"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13103",
+    "filaId": "GFA07",
+    "series": "PLA Marble",
+    "zh": "大理石",
+    "en": "White Marble",
+    "colors": [
+      "#F7F3F0"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13104",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "银色",
+    "en": "Silver",
+    "colors": [
+      "#EAECEB"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13105",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13106",
+    "filaId": "GFA16",
+    "series": "PLA Wood",
+    "zh": "白橡木",
+    "en": "White Oak",
+    "colors": [
+      "#D6CCA3"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13107",
+    "filaId": "GFA16",
+    "series": "PLA Wood",
+    "zh": "黑胡桃",
+    "en": "Black Walnut",
+    "colors": [
+      "#4F3F24"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13108",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "钛灰色",
+    "en": "Titan Gray",
+    "colors": [
+      "#5F6367"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13109",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "丝绸银",
+    "en": "Silver",
+    "colors": [
+      "#C8C8C8"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13110",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "丝绸白",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13200",
+    "filaId": "GFA08",
+    "series": "PLA Sparkle",
+    "zh": "红色",
+    "en": "Crimson Red Sparkle",
+    "colors": [
+      "#792B36"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13201",
+    "filaId": "GFA07",
+    "series": "PLA Marble",
+    "zh": "砖红",
+    "en": "Red Granite",
+    "colors": [
+      "#AD4E38"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13202",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "粉色",
+    "en": "Pink",
+    "colors": [
+      "#EEB1C1"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13203",
+    "filaId": "GFA15",
+    "series": "PLA Galaxy",
+    "zh": "星河棕",
+    "en": "Brown",
+    "colors": [
+      "#684A43"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13204",
+    "filaId": "GFA16",
+    "series": "PLA Wood",
+    "zh": "红木",
+    "en": "Rosewood",
+    "colors": [
+      "#4C241C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13205",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "糖果红",
+    "en": "Candy Red",
+    "colors": [
+      "#D02727"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13206",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "烟粉色",
+    "en": "Rose Gold",
+    "colors": [
+      "#BA9594"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13207",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "丝绸粉",
+    "en": "Pink",
+    "colors": [
+      "#F7ADA6"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13210",
+    "filaId": "GFA17",
+    "series": "PLA Translucent",
+    "zh": "透明红",
+    "en": "Red",
+    "colors": [
+      "#B50011"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13211",
+    "filaId": "GFA17",
+    "series": "PLA Translucent",
+    "zh": "果冻粉",
+    "en": "Cherry Pink",
+    "colors": [
+      "#F5B6CD"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13300",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "铜色",
+    "en": "Copper",
+    "colors": [
+      "#5E4B3C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13301",
+    "filaId": "GFA17",
+    "series": "PLA Translucent",
+    "zh": "透明橙",
+    "en": "Orange",
+    "colors": [
+      "#F74E02"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13400",
+    "filaId": "GFA02",
+    "series": "PLA Metal",
+    "zh": "香槟金",
+    "en": "Iridium Gold Metallic",
+    "colors": [
+      "#B39B84"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13401",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "金色",
+    "en": "Gold",
+    "colors": [
+      "#E5B03D"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13402",
+    "filaId": "GFA08",
+    "series": "PLA Sparkle",
+    "zh": "金色",
+    "en": "Classic Gold Sparkle",
+    "colors": [
+      "#CEA629"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13403",
+    "filaId": "GFA16",
+    "series": "PLA Wood",
+    "zh": "赭石黄",
+    "en": "Ochre Yellow",
+    "colors": [
+      "#C98935"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13404",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "香槟色",
+    "en": "Champagne",
+    "colors": [
+      "#F3CFB2"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13405",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "丝绸金",
+    "en": "Gold",
+    "colors": [
+      "#F4A925"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13410",
+    "filaId": "GFA17",
+    "series": "PLA Translucent",
+    "zh": "黄水晶",
+    "en": "Mellow Yellow",
+    "colors": [
+      "#F5DBAB"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13500",
+    "filaId": "GFA02",
+    "series": "PLA Metal",
+    "zh": "极光绿",
+    "en": "Oxide Green Metallic",
+    "colors": [
+      "#1D7C6A"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13501",
+    "filaId": "GFA08",
+    "series": "PLA Sparkle",
+    "zh": "绿色",
+    "en": "Alpine Green Sparkle",
+    "colors": [
+      "#3F5443"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13502",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "绿色",
+    "en": "Green",
+    "colors": [
+      "#4CE4A0"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13503",
+    "filaId": "GFA15",
+    "series": "PLA Galaxy",
+    "zh": "星河绿",
+    "en": "Green",
+    "colors": [
+      "#3B665E"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13504",
+    "filaId": "GFA15",
+    "series": "PLA Galaxy",
+    "zh": "星云色",
+    "en": "Nebulae",
+    "colors": [
+      "#424379"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13505",
+    "filaId": "GFA16",
+    "series": "PLA Wood",
+    "zh": "经典桦木",
+    "en": "Classic Birch",
+    "colors": [
+      "#918669"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13506",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "糖果绿",
+    "en": "Candy Green",
+    "colors": [
+      "#018814"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13507",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "薄荷绿",
+    "en": "Mint",
+    "colors": [
+      "#96DCB9"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13510",
+    "filaId": "GFA17",
+    "series": "PLA Translucent",
+    "zh": "浅青玉",
+    "en": "Light Jade",
+    "colors": [
+      "#96D8AF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13600",
+    "filaId": "GFA02",
+    "series": "PLA Metal",
+    "zh": "典雅蓝",
+    "en": "Cobalt Blue Metallic",
+    "colors": [
+      "#39699E"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13601",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "蓝色",
+    "en": "Blue",
+    "colors": [
+      "#147BD1"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13602",
+    "filaId": "GFA15",
+    "series": "PLA Galaxy",
+    "zh": "星河紫",
+    "en": "Purple",
+    "colors": [
+      "#594177"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13603",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "天空蓝",
+    "en": "Baby Blue",
+    "colors": [
+      "#A8C6EE"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13604",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "丝绸蓝",
+    "en": "Blue",
+    "colors": [
+      "#008BDA"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13610",
+    "filaId": "GFA17",
+    "series": "PLA Translucent",
+    "zh": "冰蓝",
+    "en": "Ice Blue",
+    "colors": [
+      "#B8CDE9"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13611",
+    "filaId": "GFA17",
+    "series": "PLA Translucent",
+    "zh": "透明蓝",
+    "en": "Blue",
+    "colors": [
+      "#0047BB"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13612",
+    "filaId": "GFA17",
+    "series": "PLA Translucent",
+    "zh": "蓝绿色",
+    "en": "Teal",
+    "colors": [
+      "#009FA1"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13700",
+    "filaId": "GFA08",
+    "series": "PLA Sparkle",
+    "zh": "深蓝",
+    "en": "Royal Purple Sparkle",
+    "colors": [
+      "#483D8B"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13701",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "紫色",
+    "en": "Purple",
+    "colors": [
+      "#854CE4"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13702",
+    "filaId": "GFA06",
+    "series": "PLA Silk+",
+    "zh": "丝绸紫",
+    "en": "Purple",
+    "colors": [
+      "#8671CB"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13710",
+    "filaId": "GFA17",
+    "series": "PLA Translucent",
+    "zh": "透明紫",
+    "en": "Purple",
+    "colors": [
+      "#8344B0"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13711",
+    "filaId": "GFA17",
+    "series": "PLA Translucent",
+    "zh": "紫罗兰",
+    "en": "Lavender",
+    "colors": [
+      "#B8ACD6"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13800",
+    "filaId": "GFA02",
+    "series": "PLA Metal",
+    "zh": "咖啡金",
+    "en": "Copper Brown Metallic",
+    "colors": [
+      "#AA6443"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13801",
+    "filaId": "GFA16",
+    "series": "PLA Wood",
+    "zh": "陶土褐",
+    "en": "Clay Brown",
+    "colors": [
+      "#995F11"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "13901",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "金粉双色",
+    "en": "Gilded Rose",
+    "colors": [
+      "#FF9425",
+      "#C16784"
+    ],
+    "colorType": "多拼色"
+  },
+  {
+    "code": "13902",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "蓝红双色",
+    "en": "Midnight Blaze",
+    "colors": [
+      "#0047BB",
+      "#7D1B49"
+    ],
+    "colorType": "多拼色"
+  },
+  {
+    "code": "13903",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "蓝粉双色",
+    "en": "Neon City",
+    "colors": [
+      "#0047BB",
+      "#BB22A3"
+    ],
+    "colorType": "多拼色"
+  },
+  {
+    "code": "13904",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "蓝绿双色",
+    "en": "Blue Hawaii",
+    "colors": [
+      "#418FDE",
+      "#70C884"
+    ],
+    "colorType": "多拼色"
+  },
+  {
+    "code": "13905",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "灰烬红",
+    "en": "Velvet Eclipse (Black-Red)",
+    "colors": [
+      "#000000",
+      "#A34342"
+    ],
+    "colorType": "多拼色"
+  },
+  {
+    "code": "13906",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "马卡龙",
+    "en": "South Beach",
+    "colors": [
+      "#F772A4",
+      "#00918B"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "13909",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "星云紫",
+    "en": "Aurora Purple",
+    "colors": [
+      "#7F3696",
+      "#006EC9"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "13912",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "浅彩虹",
+    "en": "Dawn Radiance",
+    "colors": [
+      "#EC984C",
+      "#6CD4BC",
+      "#A66EB9",
+      "#D87694"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "13913",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "北极光",
+    "en": "Mystic Magenta",
+    "colors": [
+      "#720062",
+      "#3A913F"
+    ],
+    "colorType": "多拼色"
+  },
+  {
+    "code": "13916",
+    "filaId": "GFA05",
+    "series": "PLA Silk",
+    "zh": "幻影蓝",
+    "en": "Phantom Blue",
+    "colors": [
+      "#00629B",
+      "#000000"
+    ],
+    "colorType": "多拼色"
+  },
+  {
+    "code": "14100",
+    "filaId": "GFA50",
+    "series": "PLA-CF",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "14101",
+    "filaId": "GFA50",
+    "series": "PLA-CF",
+    "zh": "熔岩灰",
+    "en": "Lava Gray",
+    "colors": [
+      "#4D5054"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "14102",
+    "filaId": "GFA11",
+    "series": "PLA Aero",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "14103",
+    "filaId": "GFA11",
+    "series": "PLA Aero",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "14104",
+    "filaId": "GFA11",
+    "series": "PLA Aero",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#CDCECA"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "14200",
+    "filaId": "GFA50",
+    "series": "PLA-CF",
+    "zh": "勃艮第红",
+    "en": "Burgundy Red",
+    "colors": [
+      "#951E23"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "14500",
+    "filaId": "GFA50",
+    "series": "PLA-CF",
+    "zh": "抹茶绿",
+    "en": "Matcha Green",
+    "colors": [
+      "#5C9748"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "14600",
+    "filaId": "GFA50",
+    "series": "PLA-CF",
+    "zh": "牛仔蓝",
+    "en": "Jeans Blue",
+    "colors": [
+      "#6E88BC"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "14601",
+    "filaId": "GFA50",
+    "series": "PLA-CF",
+    "zh": "皇家蓝",
+    "en": "Royal Blue",
+    "colors": [
+      "#2842AD"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "14700",
+    "filaId": "GFA50",
+    "series": "PLA-CF",
+    "zh": "鸢尾花紫",
+    "en": "Iris Purple",
+    "colors": [
+      "#69398E"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "15100",
+    "filaId": "GFA13",
+    "series": "PLA Dynamic",
+    "zh": "光变-白变粉",
+    "en": "UV Color Changing - White to Coral",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "15200",
+    "filaId": "GFA12",
+    "series": "PLA Glow",
+    "zh": "夜光粉",
+    "en": "Glow Pink",
+    "colors": [
+      "#F17B8F"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "15300",
+    "filaId": "GFA12",
+    "series": "PLA Glow",
+    "zh": "夜光橙",
+    "en": "Glow Orange",
+    "colors": [
+      "#FF9D5B"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "15400",
+    "filaId": "GFA12",
+    "series": "PLA Glow",
+    "zh": "夜光黄",
+    "en": "Glow Yellow",
+    "colors": [
+      "#F8FF80"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "15500",
+    "filaId": "GFA12",
+    "series": "PLA Glow",
+    "zh": "夜光绿",
+    "en": "Glow Green",
+    "colors": [
+      "#A1FFAC"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "15600",
+    "filaId": "GFA12",
+    "series": "PLA Glow",
+    "zh": "夜光蓝",
+    "en": "Glow Blue",
+    "colors": [
+      "#7AC0E9"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16100",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16101",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#999D9D"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16102",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "深灰",
+    "en": "Dark Gray",
+    "colors": [
+      "#8C8B8C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16103",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16200",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "深红色",
+    "en": "Red",
+    "colors": [
+      "#C6001A"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16301",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "橙色",
+    "en": "Orange",
+    "colors": [
+      "#FF671F"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16400",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "黄色",
+    "en": "Yellow",
+    "colors": [
+      "#EFE255"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16401",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "橙黄色",
+    "en": "Sunflower Yellow",
+    "colors": [
+      "#FFB549"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16501",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "绿色",
+    "en": "Green",
+    "colors": [
+      "#00BB31"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16600",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "天蓝色",
+    "en": "Cyan",
+    "colors": [
+      "#4DAFDA"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16601",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "蓝色",
+    "en": "Blue",
+    "colors": [
+      "#004EA8"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16700",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "浅肤色",
+    "en": "Matte Beige",
+    "colors": [
+      "#ECC3B2"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "16800",
+    "filaId": "GFA18",
+    "series": "PLA Lite",
+    "zh": "棕色",
+    "en": "Cocoa Brown",
+    "colors": [
+      "#745335"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "17100",
+    "filaId": "GFA19",
+    "series": "PLA Pure",
+    "zh": "纯净白",
+    "en": "Pure White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "17101",
+    "filaId": "GFA19",
+    "series": "PLA Pure",
+    "zh": "纯净黑",
+    "en": "Absolute Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "17200",
+    "filaId": "GFA19",
+    "series": "PLA Pure",
+    "zh": "水玉粉",
+    "en": "Milky Pink",
+    "colors": [
+      "#F7CED7"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "17300",
+    "filaId": "GFA19",
+    "series": "PLA Pure",
+    "zh": "杏子黄",
+    "en": "Apricot",
+    "colors": [
+      "#FFB673"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "17600",
+    "filaId": "GFA19",
+    "series": "PLA Pure",
+    "zh": "雪山蓝",
+    "en": "Baby Blue",
+    "colors": [
+      "#A4DBE8"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "18100",
+    "filaId": "GFA20",
+    "series": "PLA Palette",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "18101",
+    "filaId": "GFA20",
+    "series": "PLA Palette",
+    "zh": "黑色",
+    "en": "Key",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "18200",
+    "filaId": "GFA20",
+    "series": "PLA Palette",
+    "zh": "品红",
+    "en": "Magenta",
+    "colors": [
+      "#E24585"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "18400",
+    "filaId": "GFA20",
+    "series": "PLA Palette",
+    "zh": "黄色",
+    "en": "Yellow",
+    "colors": [
+      "#FCE300"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "18600",
+    "filaId": "GFA20",
+    "series": "PLA Palette",
+    "zh": "青色",
+    "en": "Cyan",
+    "colors": [
+      "#0090DA"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30105",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30106",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30107",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#7F7E83"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30108",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "蓝灰色",
+    "en": "Misty Blue",
+    "colors": [
+      "#688197"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30201",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "红色",
+    "en": "Red",
+    "colors": [
+      "#D6001C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30301",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "橙色",
+    "en": "Orange",
+    "colors": [
+      "#FF671F"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30402",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "黄色",
+    "en": "Yellow",
+    "colors": [
+      "#FCE300"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30403",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "深米色",
+    "en": "Dark Beige",
+    "colors": [
+      "#DBC8B6"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30404",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "芒果橙",
+    "en": "Sunflower Yellow",
+    "colors": [
+      "#FFB81C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30502",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "绿色",
+    "en": "Green",
+    "colors": [
+      "#009639"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30503",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "墨绿色",
+    "en": "Pine Green",
+    "colors": [
+      "#034638"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30504",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "苹果绿",
+    "en": "Bright Green",
+    "colors": [
+      "#97D700"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30603",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "深蓝色",
+    "en": "Reflex Blue",
+    "colors": [
+      "#001489"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30604",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "湖蓝色",
+    "en": "Navy Blue",
+    "colors": [
+      "#0086D6"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30701",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "紫色",
+    "en": "Purple",
+    "colors": [
+      "#8A75D1"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30702",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "粉紫色",
+    "en": "Hot Pink",
+    "colors": [
+      "#F277C6"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "30800",
+    "filaId": "GFG00",
+    "series": "PETG Basic",
+    "zh": "深棕色",
+    "en": "Dark Brown",
+    "colors": [
+      "#4F2C1D"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "31100",
+    "filaId": "GFG50",
+    "series": "PETG-CF",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "31101",
+    "filaId": "GFG50",
+    "series": "PETG-CF",
+    "zh": "钛灰色",
+    "en": "Titan Gray",
+    "colors": [
+      "#565656"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "31200",
+    "filaId": "GFG50",
+    "series": "PETG-CF",
+    "zh": "砖红色",
+    "en": "Brick Red",
+    "colors": [
+      "#9F332A"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "31500",
+    "filaId": "GFG50",
+    "series": "PETG-CF",
+    "zh": "孔雀绿",
+    "en": "Malachite Green",
+    "colors": [
+      "#16B08E"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "31600",
+    "filaId": "GFG50",
+    "series": "PETG-CF",
+    "zh": "靛蓝色",
+    "en": "Indigo Blue",
+    "colors": [
+      "#324585"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "31700",
+    "filaId": "GFG50",
+    "series": "PETG-CF",
+    "zh": "紫罗兰色",
+    "en": "Violet Purple",
+    "colors": [
+      "#583061"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "32100",
+    "filaId": "GFG01",
+    "series": "PETG Translucent",
+    "zh": "透明灰",
+    "en": "Translucent Gray",
+    "colors": [
+      "#8E8E8E"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "32101",
+    "filaId": "GFG01",
+    "series": "PETG Translucent",
+    "zh": "透明",
+    "en": "Clear",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "32200",
+    "filaId": "GFG01",
+    "series": "PETG Translucent",
+    "zh": "透明粉",
+    "en": "Translucent Pink",
+    "colors": [
+      "#F9C1BD"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "32300",
+    "filaId": "GFG01",
+    "series": "PETG Translucent",
+    "zh": "透明橘",
+    "en": "Translucent Orange",
+    "colors": [
+      "#FF911A"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "32500",
+    "filaId": "GFG01",
+    "series": "PETG Translucent",
+    "zh": "透明橄榄绿",
+    "en": "Translucent Olive",
+    "colors": [
+      "#748C45"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "32501",
+    "filaId": "GFG01",
+    "series": "PETG Translucent",
+    "zh": "透明浅绿",
+    "en": "Translucent Teal",
+    "colors": [
+      "#77EDD7"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "32600",
+    "filaId": "GFG01",
+    "series": "PETG Translucent",
+    "zh": "透明浅蓝",
+    "en": "Translucent Light Blue",
+    "colors": [
+      "#61B0FF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "32700",
+    "filaId": "GFG01",
+    "series": "PETG Translucent",
+    "zh": "透明紫",
+    "en": "Translucent Purple",
+    "colors": [
+      "#D6ABFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "32800",
+    "filaId": "GFG01",
+    "series": "PETG Translucent",
+    "zh": "透明茶色",
+    "en": "Translucent Brown",
+    "colors": [
+      "#C9A381"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33100",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33101",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#ADB1B2"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33102",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33103",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "深灰",
+    "en": "Dark Gray",
+    "colors": [
+      "#515151"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33200",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "红色",
+    "en": "Red",
+    "colors": [
+      "#BC0900"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33300",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "橙色",
+    "en": "Orange",
+    "colors": [
+      "#F75403"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33400",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "黄色",
+    "en": "Yellow",
+    "colors": [
+      "#FFD00B"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33401",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "奶油白",
+    "en": "Cream",
+    "colors": [
+      "#F9DFB9"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33500",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "绿色",
+    "en": "Green",
+    "colors": [
+      "#00AE42"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33501",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "柠檬绿",
+    "en": "Lime Green",
+    "colors": [
+      "#6EE53C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33502",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "丛林绿",
+    "en": "Forest Green",
+    "colors": [
+      "#39541A"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33600",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "蓝色",
+    "en": "Blue",
+    "colors": [
+      "#002E96"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33601",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "湖蓝",
+    "en": "Lake Blue",
+    "colors": [
+      "#1F79E5"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "33801",
+    "filaId": "GFG02",
+    "series": "PETG HF",
+    "zh": "花生棕",
+    "en": "Peanut Brown",
+    "colors": [
+      "#875718"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35100",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35101",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35102",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#7F7E83"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35200",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "红色",
+    "en": "Red",
+    "colors": [
+      "#D6001C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35300",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "橙色",
+    "en": "Orange",
+    "colors": [
+      "#FF671F"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35400",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "黄色",
+    "en": "Yellow",
+    "colors": [
+      "#FFD100"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35500",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "黄绿色",
+    "en": "Lime",
+    "colors": [
+      "#C0DF16"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35501",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "牛油果绿",
+    "en": "Avocado Green",
+    "colors": [
+      "#BCE194"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35600",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "浅蓝色",
+    "en": "Baby Blue",
+    "colors": [
+      "#B9D9EB"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35601",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "蓝色",
+    "en": "Cyan",
+    "colors": [
+      "#00A9E0"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35602",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "深蓝色",
+    "en": "Dark Blue",
+    "colors": [
+      "#003087"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35603",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "翠绿",
+    "en": "Turquoise",
+    "colors": [
+      "#00C7B1"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35700",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "粉色",
+    "en": "Pink",
+    "colors": [
+      "#FABBCB"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35701",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "米玫瑰",
+    "en": "Rose Beige",
+    "colors": [
+      "#F0BDA5"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35702",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "紫罗兰",
+    "en": "Violet",
+    "colors": [
+      "#A7A4E0"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35703",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "玫粉色",
+    "en": "Hot Pink",
+    "colors": [
+      "#EF4A81"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "35801",
+    "filaId": "GFG03",
+    "series": "PETG Matte",
+    "zh": "奶茶色",
+    "en": "Caramel",
+    "colors": [
+      "#BF9474"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40100",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40101",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40102",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "银色",
+    "en": "Silver",
+    "colors": [
+      "#87909A"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40200",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "红色",
+    "en": "Red",
+    "colors": [
+      "#D32941"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40300",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "橙色",
+    "en": "Orange",
+    "colors": [
+      "#FF6A13"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40400",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "黄色",
+    "en": "Yellow",
+    "colors": [
+      "#FCE900"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40401",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "卡其色",
+    "en": "Beige",
+    "colors": [
+      "#DFD1A7"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40402",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "橘黄",
+    "en": "Tangerine Yellow",
+    "colors": [
+      "#FFC72C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40500",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "拓竹绿",
+    "en": "Bambu Green",
+    "colors": [
+      "#00AE42"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40501",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "青色",
+    "en": "Mint",
+    "colors": [
+      "#7AE1BF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40502",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "橄榄绿",
+    "en": "Olive",
+    "colors": [
+      "#789D4A"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40600",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "蓝色",
+    "en": "Blue",
+    "colors": [
+      "#0A2CA5"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40601",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "天蓝色",
+    "en": "Azure",
+    "colors": [
+      "#489FDF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40602",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "藏青色",
+    "en": "Navy Blue",
+    "colors": [
+      "#0C2340"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40700",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "紫色",
+    "en": "Purple",
+    "colors": [
+      "#AF1685"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "40701",
+    "filaId": "GFB00",
+    "series": "ABS",
+    "zh": "薰衣草紫",
+    "en": "Lavender",
+    "colors": [
+      "#7248BD"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "41100",
+    "filaId": "GFB50",
+    "series": "ABS-GF",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "41101",
+    "filaId": "GFB50",
+    "series": "ABS-GF",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "41102",
+    "filaId": "GFB50",
+    "series": "ABS-GF",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#C6C6C6"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "41200",
+    "filaId": "GFB50",
+    "series": "ABS-GF",
+    "zh": "红色",
+    "en": "Red",
+    "colors": [
+      "#E83100"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "41300",
+    "filaId": "GFB50",
+    "series": "ABS-GF",
+    "zh": "橙色",
+    "en": "Orange",
+    "colors": [
+      "#F48438"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "41400",
+    "filaId": "GFB50",
+    "series": "ABS-GF",
+    "zh": "黄色",
+    "en": "Yellow",
+    "colors": [
+      "#FFE133"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "41500",
+    "filaId": "GFB50",
+    "series": "ABS-GF",
+    "zh": "绿色",
+    "en": "Green",
+    "colors": [
+      "#61BF36"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "41600",
+    "filaId": "GFB50",
+    "series": "ABS-GF",
+    "zh": "蓝色",
+    "en": "Blue",
+    "colors": [
+      "#0C3B95"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "45100",
+    "filaId": "GFB01",
+    "series": "ASA",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFAF2"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "45101",
+    "filaId": "GFB01",
+    "series": "ASA",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "45102",
+    "filaId": "GFB01",
+    "series": "ASA",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#8A949E"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "45200",
+    "filaId": "GFB01",
+    "series": "ASA",
+    "zh": "红色",
+    "en": "Red",
+    "colors": [
+      "#E02928"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "45500",
+    "filaId": "GFB01",
+    "series": "ASA",
+    "zh": "绿色",
+    "en": "Green",
+    "colors": [
+      "#00A6A0"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "45600",
+    "filaId": "GFB01",
+    "series": "ASA",
+    "zh": "蓝色",
+    "en": "Blue",
+    "colors": [
+      "#2140B4"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "46100",
+    "filaId": "GFB02",
+    "series": "ASA Aero",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#F5F1DD"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "46101",
+    "filaId": "GFB51",
+    "series": "ASA-CF",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "50100",
+    "filaId": "GFU01",
+    "series": "TPU 95A",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "50101",
+    "filaId": "GFU01",
+    "series": "TPU 95A",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51100",
+    "filaId": "GFU00",
+    "series": "TPU 95A HF",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#101820"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51101",
+    "filaId": "GFU00",
+    "series": "TPU 95A HF",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#898D8D"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51102",
+    "filaId": "GFU00",
+    "series": "TPU 95A HF",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51103",
+    "filaId": "GFU03",
+    "series": "TPU 90A",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51105",
+    "filaId": "GFU03",
+    "series": "TPU 90A",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51106",
+    "filaId": "GFU03",
+    "series": "TPU 90A",
+    "zh": "水银色",
+    "en": "Quicksilver",
+    "colors": [
+      "#9EA2A2"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51107",
+    "filaId": "GFU04",
+    "series": "TPU 85A",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51200",
+    "filaId": "GFU00",
+    "series": "TPU 95A HF",
+    "zh": "红色",
+    "en": "Red",
+    "colors": [
+      "#C8102E"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51201",
+    "filaId": "GFU04",
+    "series": "TPU 85A",
+    "zh": "肤色",
+    "en": "Rose Beige/Flesh",
+    "colors": [
+      "#F3CFB2"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51305",
+    "filaId": "GFU04",
+    "series": "TPU 85A",
+    "zh": "暖橙色",
+    "en": "Neon Orange",
+    "colors": [
+      "#F68B1B"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51400",
+    "filaId": "GFU00",
+    "series": "TPU 95A HF",
+    "zh": "黄色",
+    "en": "Yellow",
+    "colors": [
+      "#F3E600"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51500",
+    "filaId": "GFU04",
+    "series": "TPU 85A",
+    "zh": "苍青色",
+    "en": "Light Cyan",
+    "colors": [
+      "#C3E2D6"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51501",
+    "filaId": "GFU04",
+    "series": "TPU 85A",
+    "zh": "苹果绿",
+    "en": "Lime Green",
+    "colors": [
+      "#CDEA80"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51600",
+    "filaId": "GFU00",
+    "series": "TPU 95A HF",
+    "zh": "蓝色",
+    "en": "Blue",
+    "colors": [
+      "#0072CE"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51601",
+    "filaId": "GFU03",
+    "series": "TPU 90A",
+    "zh": "水晶蓝",
+    "en": "Crystal Blue",
+    "colors": [
+      "#7EB4E1"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51700",
+    "filaId": "GFU03",
+    "series": "TPU 90A",
+    "zh": "果冻紫",
+    "en": "Grape Jelly",
+    "colors": [
+      "#D6ABFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51800",
+    "filaId": "GFU03",
+    "series": "TPU 90A",
+    "zh": "皮革棕",
+    "en": "Cocoa Brown",
+    "colors": [
+      "#5C4738"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "51900",
+    "filaId": "GFU03",
+    "series": "TPU 90A",
+    "zh": "冰封蓝",
+    "en": "Frozen",
+    "colors": [
+      "#40B6E4",
+      "#FFFFFF"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "51901",
+    "filaId": "GFU03",
+    "series": "TPU 90A",
+    "zh": "西瓜红",
+    "en": "Blaze",
+    "colors": [
+      "#D21B3C",
+      "#F1AAA8"
+    ],
+    "colorType": "渐变色"
+  },
+  {
+    "code": "53100",
+    "filaId": "GFU02",
+    "series": "TPU for AMS",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "53101",
+    "filaId": "GFU02",
+    "series": "TPU for AMS",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "53102",
+    "filaId": "GFU02",
+    "series": "TPU for AMS",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#939393"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "53200",
+    "filaId": "GFU02",
+    "series": "TPU for AMS",
+    "zh": "红色",
+    "en": "Red",
+    "colors": [
+      "#ED0000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "53400",
+    "filaId": "GFU02",
+    "series": "TPU for AMS",
+    "zh": "黄色",
+    "en": "Yellow",
+    "colors": [
+      "#F9EF41"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "53500",
+    "filaId": "GFU02",
+    "series": "TPU for AMS",
+    "zh": "荧光绿",
+    "en": "Neon Green",
+    "colors": [
+      "#90FF1A"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "53600",
+    "filaId": "GFU02",
+    "series": "TPU for AMS",
+    "zh": "蓝色",
+    "en": "Blue",
+    "colors": [
+      "#5898DD"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "56100",
+    "filaId": "GFU06",
+    "series": "TPU 75A (2.85mm)",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "56200",
+    "filaId": "GFU06",
+    "series": "TPU 75A (2.85mm)",
+    "zh": "红色",
+    "en": "Red",
+    "colors": [
+      "#E4002B"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "56300",
+    "filaId": "GFU06",
+    "series": "TPU 75A (2.85mm)",
+    "zh": "橙色",
+    "en": "Mandarin Orange",
+    "colors": [
+      "#FFA06A"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "56400",
+    "filaId": "GFU06",
+    "series": "TPU 75A (2.85mm)",
+    "zh": "柠檬黄",
+    "en": "Lemon Yellow",
+    "colors": [
+      "#FBDB65"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "56401",
+    "filaId": "GFU06",
+    "series": "TPU 75A (2.85mm)",
+    "zh": "奶油黄",
+    "en": "Dark Ivory",
+    "colors": [
+      "#F1E6B2"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "56500",
+    "filaId": "GFU06",
+    "series": "TPU 75A (2.85mm)",
+    "zh": "橄榄绿",
+    "en": "Dark Green",
+    "colors": [
+      "#617354"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "56501",
+    "filaId": "GFU06",
+    "series": "TPU 75A (2.85mm)",
+    "zh": "草绿色",
+    "en": "Grass Green",
+    "colors": [
+      "#7CCC6C"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "56600",
+    "filaId": "GFU06",
+    "series": "TPU 75A (2.85mm)",
+    "zh": "晴空蓝",
+    "en": "Cyan",
+    "colors": [
+      "#00A3E1"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "56700",
+    "filaId": "GFU06",
+    "series": "TPU 75A (2.85mm)",
+    "zh": "紫色",
+    "en": "Purple",
+    "colors": [
+      "#AD96DC"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "56701",
+    "filaId": "GFU06",
+    "series": "TPU 75A (2.85mm)",
+    "zh": "粉色",
+    "en": "Pink",
+    "colors": [
+      "#FABBCB"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "60100",
+    "filaId": "GFC00",
+    "series": "PC",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "60101",
+    "filaId": "GFC00",
+    "series": "PC",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "60102",
+    "filaId": "GFC00",
+    "series": "PC",
+    "zh": "透明黑",
+    "en": "Clear Black",
+    "colors": [
+      "#686865"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "60103",
+    "filaId": "GFC00",
+    "series": "PC",
+    "zh": "透明",
+    "en": "Transparent",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "63100",
+    "filaId": "GFC01",
+    "series": "PC FR",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "63101",
+    "filaId": "GFC01",
+    "series": "PC FR",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "63102",
+    "filaId": "GFC01",
+    "series": "PC FR",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#A8A8AA"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "65102",
+    "filaId": "GFS05",
+    "series": "Support for PLA/PETG",
+    "zh": "半透明",
+    "en": "Nature",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "65103",
+    "filaId": "GFS05",
+    "series": "Support for PLA/PETG",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "65104",
+    "filaId": "GFS02",
+    "series": "Support for PLA",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "65500",
+    "filaId": "GFS03",
+    "series": "Support for PA/PET",
+    "zh": "绿色",
+    "en": "Green",
+    "colors": [
+      "#C0DF16"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "66100",
+    "filaId": "GFS06",
+    "series": "Support for ABS",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "66400",
+    "filaId": "GFS04",
+    "series": "PVA",
+    "zh": "透明浅黄色",
+    "en": "Clear",
+    "colors": [
+      "#F0F1A8"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "70100",
+    "filaId": "GFN04",
+    "series": "PAHT-CF",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "71100",
+    "filaId": "GFT01",
+    "series": "PET-CF",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "72100",
+    "filaId": "GFN05",
+    "series": "PA6-CF",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "72102",
+    "filaId": "GFN08",
+    "series": "PA6-GF",
+    "zh": "白色",
+    "en": "White",
+    "colors": [
+      "#EAEAE4"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "72103",
+    "filaId": "GFN08",
+    "series": "PA6-GF",
+    "zh": "灰色",
+    "en": "Gray",
+    "colors": [
+      "#353533"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "72104",
+    "filaId": "GFN08",
+    "series": "PA6-GF",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "72200",
+    "filaId": "GFN08",
+    "series": "PA6-GF",
+    "zh": "橙色",
+    "en": "Orange",
+    "colors": [
+      "#FF4800"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "72400",
+    "filaId": "GFN08",
+    "series": "PA6-GF",
+    "zh": "黄色",
+    "en": "Yellow",
+    "colors": [
+      "#FFCE00"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "72500",
+    "filaId": "GFN08",
+    "series": "PA6-GF",
+    "zh": "柠檬绿",
+    "en": "Lime",
+    "colors": [
+      "#C5ED48"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "72600",
+    "filaId": "GFN08",
+    "series": "PA6-GF",
+    "zh": "蓝色",
+    "en": "Blue",
+    "colors": [
+      "#75AED8"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "72800",
+    "filaId": "GFN08",
+    "series": "PA6-GF",
+    "zh": "棕色",
+    "en": "Brown",
+    "colors": [
+      "#5B492F"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "73100",
+    "filaId": "GFN06",
+    "series": "PPA-CF",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  },
+  {
+    "code": "76100",
+    "filaId": "GFT02",
+    "series": "PPS-CF",
+    "zh": "黑色",
+    "en": "Black",
+    "colors": [
+      "#000000"
+    ],
+    "colorType": "单色"
+  }
+]
