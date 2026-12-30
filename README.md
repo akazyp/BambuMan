@@ -6,16 +6,27 @@
 [![最新版本](https://img.shields.io/github/v/release/akazyp/BambuMan?label=macOS)](https://github.com/akazyp/BambuMan/releases/latest)
 [![许可](https://img.shields.io/badge/license-AGPL--3.0--only-336b50)](LICENSE)
 
-[下载安装包](https://github.com/akazyp/BambuMan/releases/latest) · [历次更新](https://github.com/akazyp/BambuMan/blob/release/CHANGELOG.md) · [使用指南](docs/guide.md) · [English](docs/english.md) · [参与开发](CONTRIBUTING.md)
+[下载安装包](https://github.com/akazyp/BambuMan/releases/latest) · [安装与首次打开](#安装与首次打开) · [历次更新](https://github.com/akazyp/BambuMan/blob/release/CHANGELOG.md) · [使用指南](docs/guide.md) · [English](docs/english.md) · [参与开发](CONTRIBUTING.md)
 
 ![库存流转视图，选中一卷剩余 260 克的樱花粉，底部显示全部在库颜色](docs/screenshots/flow.png)
 
+## 安装与首次打开
+
+适用于 macOS 13 及以上。升级前请先备份并退出旧版。
+
+1. 在[下载页](https://github.com/akazyp/BambuMan/releases/latest)选择 **Apple 芯片版（arm64）** 或 **Intel 版（x64）**。不确定时，看苹果菜单 →「关于本机」。
+2. 双击 DMG，把 BambuMan 拖到右侧文件夹，再从「应用程序」打开。
+
+如果提示无法验证开发者，请先确认来源可信。在「系统设置 → 隐私与安全性」里，点 BambuMan 旁的「仍要打开」。[其他安全提示](https://support.apple.com/zh-cn/102445)
+
 ## 第一次使用
 
-1. 打开 **库存**，选择「先看示例」即可试用。录入实物后自动隐藏示例。顶部「清掉示例」只清理演示卷，可随即撤销。
+1. **离线试用**　打开「库存」，选择「先看示例」。无需账号、打印机或本地网络权限。录入实物后自动隐藏示例。顶部「清掉示例」只清理演示卷，可随即撤销。
 2. 到 **收纳** 建防潮箱位置，在 **品牌** 查找颜色。点「带料盘」或「补充装」入库。按 `⌘K` 可以直接搜索色号。没有合适的款式时，可创建自定义颜色。
 3. 点左下角 **手机**，在同一可信局域网扫码。「入库」会改变库存，「查库存」只查询余量和位置。识别不确定时先核对标签，结束后点「结束连接」让二维码失效。
 4. 有兼容设备时，再到 **打印机** 配对。登记料卷所在的槽位或外挂料架。遇到标签冲突、中途换卷或用量不明，到 **记录** 核对实物和重量。
+
+**连不上设备时**　先确认设备与 Mac 在同一可信局域网。macOS 15 及以上如提示访问本地网络，只需在使用手机或打印机时允许 BambuMan。曾拒绝或只看到开发版时，查看[本地网络设置和重试步骤](docs/guide.md#本地网络与连接排查)。
 
 ## 盘点、配色与打印
 
@@ -36,13 +47,7 @@
 
 ![测试立方体与三个耗材槽位的匹配结果](docs/screenshots/palette.png)
 
-## 安装和兼容性
-
-目标系统为 **macOS 13 或更高版本**。在「关于本机」查看芯片。Apple 芯片选 `arm64.dmg`，Intel 处理器选 `x64.dmg`。在同一个 [Release](https://github.com/akazyp/BambuMan/releases) 中下载对应 DMG 和 `SHA256SUMS`。
-
-在下载目录运行 `shasum -a 256 BambuMan-*.dmg`，将输出与校验文件内同名文件的整行结果比对。确认来源与校验值后，打开镜像并将 BambuMan 拖入「应用程序」。更新前请先导出备份并退出旧版。
-
-> 公开构建使用本地临时签名，未通过 Apple Developer ID 签名和公证。macOS 可能拦截打开。校验值只能帮助发现文件差异。如果系统阻止运行，请保留系统安全保护，选择下方的源码构建方式。
+## 设备与兼容性
 
 - **手机**使用浏览器访问 Mac 上的 HTTPS 服务。实时取景需要浏览器支持相机和安全上下文。也可选图、手动录入，或用电脑识别照片。
 - **打印机**需要局域网访问能力、完整序列号、访问码及本机 Bambu Studio 提供的信任证书。设备、固件和切片文件提供的数据会影响同步及扣料。暂不提供云端连接和发送打印任务。

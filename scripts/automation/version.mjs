@@ -86,15 +86,22 @@ export function releasePlan(cwd = process.cwd()) {
   }
   const notes = changelog.split('\n## ')[1];
   if (!notes?.startsWith(version + ' · ')) throw new Error('First release notes do not match package.json');
-  const summary =
-    '## ' +
-    notes.trim() +
-    '\n\n[对应源码](https://github.com/akazyp/BambuMan/tree/' +
-    tag +
-    ') · [原始提交](https://github.com/akazyp/BambuMan/commit/' +
-    source +
-    ')\n\n' +
-    'macOS 13 及以上。Apple 芯片选 arm64，Intel 选 x64。两个安装包均为临时签名，未经 Apple 公证。下载后请先核对 SHA256SUMS。若系统阻止运行，可按 README 从源码构建。\n';
+  const repo = 'https://github.com/akazyp/BambuMan';
+  const download = (arch) => `${repo}/releases/download/${tag}/BambuMan-${version}-${arch}.dmg`;
+  const summary = [
+    '## ' + notes.trim(),
+    '',
+    '### 安装到 Mac（macOS 13 及以上）',
+    '',
+    `[Apple 芯片版（arm64）](${download('arm64')}) · [Intel 版（x64）](${download('x64')})`,
+    '',
+    '升级前请先备份并退出旧版。双击 DMG，把 BambuMan 拖到右侧文件夹，再从「应用程序」打开。',
+    '',
+    '如果提示无法验证开发者，请先确认来源可信。在「系统设置 → 隐私与安全性」里，点 BambuMan 旁的「仍要打开」。',
+    '',
+    `[连接帮助](${repo}/blob/${tag}/docs/guide.md#本地网络与连接排查) · [对应源码](${repo}/tree/${tag}) · [原始提交](${repo}/commit/${source})`,
+    '',
+  ].join('\n');
   function apply() {
     const save = (name, value) =>
       fs.writeFileSync(

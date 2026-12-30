@@ -142,7 +142,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       {connectionState === 'disconnected' && (
         <div className="a-card mt-2 flex items-center justify-between gap-2.5 rounded-lg bg-[#1b1416]/94 px-3 py-2 ring-1 ring-[#ff6b61]/35 backdrop-blur-xl">
           <div className="min-w-0 flex-1 text-xs leading-snug text-[#ffd3cf]">
-            请打开电脑端，手机和电脑连接同一个 Wi-Fi
+            请连到同一局域网并点「重连」。仍未连接时，在 Mac 端打开「手机 → 连不上？」。
           </div>
           <button
             type="button"

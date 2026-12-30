@@ -20,6 +20,39 @@ function run(bin, ...args) {
     stdio: ['ignore', 'pipe', 'inherit'],
   }).trim();
 }
+function verifyInstaller(mount, platform) {
+  const info = execFileSync('/usr/sbin/diskutil', ['info', '-plist', mount]);
+  const volume = execFileSync('/usr/bin/plutil', ['-extract', 'VolumeName', 'raw', '-o', '-', '-'], {
+    input: info,
+    encoding: 'utf8',
+  }).trim();
+  assert.equal(
+    volume,
+    'BambuMan ' + version + '-' + platform,
+    'Finder must identify both the version and architecture',
+  );
+  const link = path.join(mount, 'Applications');
+  assert.equal(fs.readlinkSync(link), '/Applications', 'Unexpected installation target');
+  const finder = fs.readFileSync(path.join(mount, '.DS_Store'));
+  assert.ok(finder.includes('.background.tiff'), 'Missing Finder background reference');
+  assert.ok(finder.includes('{720, 536}'), 'Unexpected Finder window size');
+  // The pinned dmg-builder writes UTF-16BE filenames and Iloc records in the Finder store.
+  for (const [file, item] of [
+    ['BambuMan.app', build.dmg.contents[0]],
+    ['Applications', build.dmg.contents[1]],
+  ]) {
+    const record = Buffer.concat([Buffer.from(file, 'utf16le').swap16(), Buffer.from('Ilocblob')]);
+    const start = finder.indexOf(record);
+    assert.ok(start >= 0, 'Missing icon placement: ' + file);
+    const position = start + record.length + 4;
+    assert.equal(finder.readUInt32BE(position), item.x);
+    assert.equal(finder.readUInt32BE(position + 4), item.y);
+  }
+  const tiff = run('tiffutil', '-info', path.join(mount, '.background.tiff'));
+  assert.match(tiff, /Image Width: 720 Image Length: 536/);
+  assert.match(tiff, /Image Width: 1440 Image Length: 1072/);
+  console.log('Verified Finder layout, both background resolutions and Applications link.');
+}
 for (const [platform, arch] of [
   ['arm64', 'arm64'],
   ['x64', 'x86_64'],
@@ -34,6 +67,7 @@ for (const [platform, arch] of [
   try {
     run('hdiutil', 'attach', '-readonly', '-nobrowse', '-noautoopen', '-mountpoint', mount, dmg);
     mounted = true;
+    verifyInstaller(mount, platform);
     const app = path.join(mount, 'BambuMan.app');
     const binary = path.join(app, 'Contents/MacOS/BambuMan');
     const resources = path.join(app, 'Contents/Resources');
@@ -45,6 +79,7 @@ for (const [platform, arch] of [
     assert.equal(get('CFBundleShortVersionString'), version);
     assert.equal(get('LSMinimumSystemVersion'), build.mac.minimumSystemVersion);
     assert.equal(get('CFBundleIdentifier'), build.appId);
+    assert.equal(get('NSLocalNetworkUsageDescription'), build.mac.extendInfo.NSLocalNetworkUsageDescription);
     const ocr = path.join(unpacked, 'dist-electron/bambu-ocr');
     assert.deepEqual(run('lipo', '-archs', ocr).split(/\s+/).sort(), ['arm64', 'x86_64']);
     run('codesign', '--verify', '--strict', '--all-architectures', ocr);

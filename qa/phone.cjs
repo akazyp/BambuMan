@@ -1146,7 +1146,7 @@ async function run() {
 
     await phonePage.getByText('已断开').first().waitFor({ state: 'visible', timeout: UI_TIMEOUT_MS });
     await phonePage
-      .getByText(/同一个 Wi-Fi/)
+      .getByText(/同一局域网.*重连.*Mac.*连不上？/)
       .first()
       .waitFor({ state: 'visible', timeout: UI_TIMEOUT_MS });
     const offline = phonePage.getByRole('status').filter({ hasText: /上次结果.*\d{1,2}:\d{2}/ });

@@ -1,4 +1,5 @@
 import {
+  isPrinterLanAddress,
   keepManualRoll,
   printerLabel,
   printerModel,
@@ -46,12 +47,14 @@ import {
   specHaystack,
 } from '../labels';
 import { lookOf } from '../look';
+import { LocalNetworkHelp } from './LocalNetworkHelp';
 import { SpoolGlyph } from './SpoolGlyph';
 import { amsHint, EXTERNAL_TRAY, externalLabel } from '@shared/feeds';
 import { AMS_SLOT } from './PlacePicker';
 import { Button, Field, IconButton, Modal, SearchField, Swatch, Toggle, TopBar } from './ui';
 
 interface AmsViewProps {
+  localNetworkApp?: string;
   profiles: PrinterProfile[];
   statuses: Record<number, PrinterLiveStatus>;
   onSelectPrinter: (no: number) => void;
@@ -64,7 +67,8 @@ interface AmsViewProps {
   brands: Brand[];
   specs: FilamentSpec[];
   spools: SpoolItem[];
-  onConnect: (config: PrinterConfig) => Promise<boolean>;
+  /** 返回本次配对错误，成功时为 null。 */
+  onConnect: (config: PrinterConfig) => Promise<string | null>;
   onDisconnect: () => Promise<void>;
   onRefresh: () => Promise<void>;
   onSyncToInventory: () => Promise<void>;
@@ -151,39 +155,22 @@ function unitsFromInventory(
   return Array.from(units.values()).sort((a, b) => a.id - b.id);
 }
 
-const ConnectionError = ({ error }: { error: string }) => {
-  const [settingsError, setSettingsError] = useState<string | null>(null);
-  const openLocalNetworkSettings = async () => {
-    setSettingsError(null);
-    try {
-      if (!window.bambuApi?.openLocalNetworkSettings) {
-        throw new Error('unavailable');
-      }
-      await window.bambuApi.openLocalNetworkSettings();
-    } catch {
-      setSettingsError('无法自动打开，请到「系统设置 › 隐私与安全性 › 本地网络」开启');
-    }
-  };
-
+const ConnectionError = ({ error, appName, retry }: { error: string; appName?: string; retry: string }) => {
+  const network = /本地网络权限|连接打印机超时/.test(error);
   return (
-    <div
-      role="alert"
-      className="mx-auto mb-4 max-w-3xl rounded-lg bg-danger/12 px-4 py-2.5 text-[13px] text-danger"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="leading-relaxed">{error}</p>
-        {error.includes('本地网络') && (
-          <Button kind="soft" className="h-7 px-2.5 text-xs" onClick={() => void openLocalNetworkSettings()}>
-            打开「本地网络」设置
-          </Button>
-        )}
-      </div>
-      {settingsError && <p className="mt-1.5">{settingsError}</p>}
+    <div className="mx-auto mb-4 max-w-3xl rounded-lg bg-warn/10 px-4 py-3 text-[13px]">
+      <p role="alert" className="leading-relaxed text-warn">
+        {network && !appName
+          ? '无法访问打印机，请检查设备是否开机、IP 地址是否正确，并确认在同一局域网。'
+          : error}
+      </p>
+      {network && <LocalNetworkHelp appName={appName} retry={retry} />}
     </div>
   );
 };
 
 export const AmsView: React.FC<AmsViewProps> = ({
+  localNetworkApp,
   profiles,
   statuses,
   onSelectPrinter,
@@ -503,7 +490,14 @@ export const AmsView: React.FC<AmsViewProps> = ({
             </button>
           </div>
         )}
-        {status.error && <ConnectionError error={status.error} />}
+        {status.error && !showConfig && (
+          <ConnectionError
+            key={printerNo}
+            error={status.error}
+            appName={localNetworkApp}
+            retry="检查后点「连接打印机」，再点「连接」。"
+          />
+        )}
         {pendingCount > 0 && (
           <button
             type="button"
@@ -786,6 +780,7 @@ export const AmsView: React.FC<AmsViewProps> = ({
 
       {showConfig && (
         <ConnectModal
+          localNetworkApp={localNetworkApp}
           key={adding ? 'new' : (savedConfig?.printerNo ?? 'initial')}
           profiles={profiles}
           onSelectExisting={(no) => {
@@ -831,11 +826,13 @@ const ConnectModal: React.FC<{
   savedConfig?: PrinterConfig;
   status: PrinterLiveStatus;
   background: BackgroundSyncStatus | null;
-  onConnect: (config: PrinterConfig) => Promise<boolean>;
+  localNetworkApp?: string;
+  onConnect: AmsViewProps['onConnect'];
   onDisconnect: () => Promise<void>;
   onUpdateBackgroundSync: (patch: Partial<BackgroundSyncConfig>) => Promise<void>;
   onClose: () => void;
 }> = ({
+  localNetworkApp,
   profiles,
   onSelectExisting,
   savedConfig,
@@ -859,9 +856,16 @@ const ConnectModal: React.FC<{
   });
   const [showCode, setShowCode] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [connectFailed, setConnectFailed] = useState(false);
+  const [connectError, setConnectError] = useState<string | null>(null);
+  const [edited, setEdited] = useState(false);
   const [updatingBg, setUpdatingBg] = useState(false);
-  const set = (patch: Partial<PrinterConfig>) => setForm((f) => ({ ...f, ...patch }));
+  const set = (patch: Partial<PrinterConfig>) => {
+    if ('ip' in patch || 'serial' in patch || 'accessCode' in patch) {
+      setConnectError(null);
+      setEdited(true);
+    }
+    setForm((f) => ({ ...f, ...patch }));
+  };
   const connected = status.connectionState === 'connected';
   const waiting = busy || status.connectionState === 'connecting';
 
@@ -905,20 +909,23 @@ const ConnectModal: React.FC<{
   const reuseCode = savedConfig?.hasAccessCode && serial === serialKey(savedConfig.serial);
   const disabled =
     waiting || !!conflict || (!viewOnly && (!ip || !serial || (!form.accessCode.trim() && !reuseCode)));
+  const error = connectError || (!edited && status.error);
+  const discoverHelp = device === null && !conflict && !viewOnly && !connected && isPrinterLanAddress(ip);
   const submit = async () => {
     if (disabled) return;
     if (viewOnly) return onSelectExisting(same.printerNo);
     setBusy(true);
     try {
-      setConnectFailed(false);
-      const success = await onConnect({
+      setConnectError(null);
+      setEdited(true);
+      const failure = await onConnect({
         ...form,
         ip,
         serial,
         accessCode: form.accessCode.trim(),
       });
-      if (success) onClose();
-      else setConnectFailed(true);
+      if (failure) setConnectError(failure);
+      else onClose();
     } finally {
       setBusy(false);
     }
@@ -982,17 +989,38 @@ const ConnectModal: React.FC<{
           )}
         </div>
         {canIdentify && (
-          <IconButton disabled={busy} label="重新识别打印机" onClick={() => setRetry((n) => n + 1)}>
+          <Button
+            kind="ghost"
+            disabled={busy || device === undefined}
+            aria-label="重新识别打印机"
+            title="重新识别打印机"
+            onClick={() => {
+              setConnectError(null);
+              setEdited(true);
+              setRetry((n) => n + 1);
+            }}
+          >
             <RefreshCw className={'size-4 ' + (device === undefined ? 'animate-spin' : '')} />
-          </IconButton>
+            {discoverHelp && '重新识别'}
+          </Button>
         )}
       </div>
-      {status.error && <ConnectionError error={status.error} />}
-      {connectFailed && (
-        <p className="text-sm text-warn" role="alert">
-          验证未通过，未保存本次修改。请核对地址、设备序列号和访问码。
-        </p>
-      )}
+      {!waiting && error ? (
+        <ConnectionError
+          error={error}
+          appName={localNetworkApp}
+          retry="确认与打印机在同一局域网，再用下方按钮连接。"
+        />
+      ) : !waiting && discoverHelp && localNetworkApp ? (
+        <div className="mb-4 rounded-lg bg-white/5 px-4 py-3 text-[13px]">
+          <p>请核对 IP，确认打印机已开机并与 Mac 在同一局域网。</p>
+          <LocalNetworkHelp
+            key={ip}
+            appName={localNetworkApp}
+            retry="检查后点右上方「重新识别」，或手动填写序列号。"
+          />
+        </div>
+      ) : null}
       <div className="grid grid-cols-2 gap-3">
         {conflict && (
           <p role="alert" className="col-span-2 text-sm text-danger">
@@ -1007,6 +1035,7 @@ const ConnectModal: React.FC<{
         )}
         <Field label="IP 地址">
           <input
+            readOnly={busy}
             value={form.ip}
             onChange={(e) => {
               if (e.target.value.trim() !== ip) {
@@ -1022,6 +1051,7 @@ const ConnectModal: React.FC<{
         <Field label="访问码">
           <span className="relative block">
             <input
+              readOnly={busy}
               type={showCode ? 'text' : 'password'}
               value={form.accessCode}
               onChange={(e) => set({ accessCode: e.target.value })}
@@ -1043,7 +1073,7 @@ const ConnectModal: React.FC<{
         <Field label="序列号" className={matched ? 'col-span-2' : ''}>
           <input
             value={form.serial || autoSerial}
-            readOnly={!!savedConfig?.serial}
+            readOnly={busy || !!savedConfig?.serial}
             onChange={(e) => {
               setAutoSerial('');
               set({ serial: e.target.value.toUpperCase() });

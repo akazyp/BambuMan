@@ -89,6 +89,17 @@ test('本地裸仓端到端演练，主线不回写，发布可重试，版本�
   const next = publish();
   assert.equal(next.tag, 'v1.3.0');
   assert.doesNotMatch(next.summary, /<img>|@mention/);
+  for (const [label, arch] of [
+    ['Apple 芯片版', 'arm64'],
+    ['Intel 版', 'x64'],
+  ]) {
+    const url = `https://github.com/akazyp/BambuMan/releases/download/v1.3.0/BambuMan-1.3.0-${arch}.dmg`;
+    assert.ok(next.summary.includes(`[${label}（${arch}）](${url})`));
+  }
+  assert.match(next.summary, /备份.*退出旧版.*双击 DMG.*拖到右侧文件夹.*从「应用程序」打开/);
+  assert.match(next.summary, /无法验证开发者.*来源可信.*系统设置 → 隐私与安全性.*BambuMan 旁的「仍要打开」/);
+  assert.match(next.summary, /\/blob\/v1\.3\.0\/docs\/guide\.md#本地网络与连接排查/);
+  assert.doesNotMatch(next.summary, /SHA256SUMS|shasum|终端|校验|任何来源|spctl|xattr|1\.2\.0-.*dmg/);
   const history = git('show', 'v1.3.0:CHANGELOG.md');
   assert.match(history, /1\.3\.0[\s\S]*1\.2\.1[\s\S]*1\.2\.0/);
   assert.equal(old, git('rev-parse', 'v1.2.0'));

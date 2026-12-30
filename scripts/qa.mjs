@@ -6,14 +6,10 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const packaged = [['desktop'], ['phone'], ['onboarding']];
+const core = [...packaged, ['records'], ['palette'], ['table'], ['background'], ['graphics']];
 const scenarios = [
-  ['desktop'],
-  ['phone'],
-  ['records'],
-  ['palette'],
-  ['table'],
-  ['background'],
-  ['graphics'],
+  ...core,
   ['storage'],
   ['interface'],
   ['desktop', 'QA_FLEET'],
@@ -44,7 +40,7 @@ for (const key of [
 ])
   delete inherited[key];
 if (mode === '--package' && !inherited.APP_BIN) throw new Error('APP_BIN is required');
-const selected = mode === '--all' ? scenarios : scenarios.slice(0, mode === '--package' ? 2 : 7);
+const selected = mode === '--all' ? scenarios : mode === '--package' ? packaged : core;
 for (const [script, flag] of selected) {
   const name = script + (flag ? '-' + flag : '');
   const dir = path.resolve(out, name);
