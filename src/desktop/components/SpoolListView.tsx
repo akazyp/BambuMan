@@ -62,7 +62,8 @@ export const SpoolListView: React.FC<SpoolListViewProps> = ({
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<SpoolStatus | 'all'>('all');
   const [format, setFormat] = useState<SpoolFormat | 'all'>('all');
-  const [dragId, setDragId] = useState<string | null>(null);
+  const dragSource = useRef<SpoolItem | null>(null);
+  const [dragged, setDragged] = useState<SpoolItem | null>(null);
   const [over, setOver] = useState<string | null>(null);
 
   const [dialog, setDialog] = useState<'add' | 'remove'>();
@@ -162,11 +163,15 @@ export const SpoolListView: React.FC<SpoolListViewProps> = ({
   }, [locations, all, byLocation]);
 
   const shownCount = Array.from(byLocation.values()).reduce((n, l) => n + l.length, 0);
-  const dragged = dragId ? all.find((r) => r.spool.id === dragId) : undefined;
+  const finishDrag = () => {
+    dragSource.current = null;
+    setDragged(null);
+    setOver(null);
+  };
 
-  const dropProps = (key: string, act: (r: Roll) => void) => ({
+  const dropProps = (key: string, act: (spool: SpoolItem) => void) => ({
     onDragOver: (e: React.DragEvent) => {
-      if (!dragged) return;
+      if (!dragSource.current) return;
       e.preventDefault();
       e.dataTransfer.dropEffect = 'move';
       if (over !== key) setOver(key);
@@ -176,13 +181,13 @@ export const SpoolListView: React.FC<SpoolListViewProps> = ({
     },
     onDrop: (e: React.DragEvent) => {
       e.preventDefault();
-      if (dragged) act(dragged);
-      setDragId(null);
-      setOver(null);
+      const source = dragSource.current;
+      finishDrag();
+      if (source && e.dataTransfer.getData('text/plain') === source.id) act(source);
     },
   });
-  const moveTo = (location: string) => (r: Roll) => {
-    if (r.spool.location !== location) onMoveSpool(r.spool, location);
+  const moveTo = (location: string) => (spool: SpoolItem) => {
+    if (spool.location !== location) onMoveSpool(spool, location);
   };
 
   const renderRoll = ({ spool, spec }: Roll, size: number, tucked = false) => (
@@ -198,15 +203,15 @@ export const SpoolListView: React.FC<SpoolListViewProps> = ({
         e.dataTransfer.setData('text/plain', spool.id);
         const glyph = e.currentTarget.querySelector('.spool');
         if (glyph) e.dataTransfer.setDragImage(glyph, size / 2, size / 2);
-        // 推迟一帧，避免浏览器把变淡后的样子当成拖拽图像
-        requestAnimationFrame(() => setDragId(spool.id));
+        // 松手可能早于下一帧。立即记录拖动对象，只推迟图标变淡的时机。
+        dragSource.current = spool;
+        requestAnimationFrame(() => {
+          if (dragSource.current === spool) setDragged(spool);
+        });
       }}
-      onDragEnd={() => {
-        setDragId(null);
-        setOver(null);
-      }}
+      onDragEnd={finishDrag}
       className={`relative shrink-0 cursor-grab rounded-full transition duration-200 ease-out-soft hover:z-10 hover:-translate-y-0.5 focus-visible:z-10 active:cursor-grabbing ${
-        dragId === spool.id ? 'opacity-25' : spool.status === 'empty' ? 'opacity-50' : ''
+        dragged?.id === spool.id ? 'opacity-25' : spool.status === 'empty' ? 'opacity-50' : ''
       }`}
       style={{ marginLeft: tucked ? -size * 0.7 : undefined }}
     >
@@ -529,10 +534,10 @@ export const SpoolListView: React.FC<SpoolListViewProps> = ({
       )}
 
       {/* 拖动时出现的“用完了”投放区 */}
-      {dragged && dragged.spool.status !== 'empty' && (
+      {dragged && dragged.status !== 'empty' && (
         <div className="a-rise pointer-events-none absolute inset-x-0 bottom-6 flex justify-center">
           <div
-            {...dropProps('__empty', (r) => onMarkEmpty(r.spool))}
+            {...dropProps('__empty', onMarkEmpty)}
             className={`pointer-events-auto flex h-16 w-72 items-center justify-center gap-2.5 rounded-2xl border border-dashed text-sm transition ${
               over === '__empty'
                 ? 'scale-105 border-warn bg-warn/25 text-warn'

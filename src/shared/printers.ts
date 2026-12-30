@@ -1,5 +1,16 @@
 import type { AmsTrayInfo, AppSettings, PrinterConfig, PrinterLiveStatus, SpoolItem } from './types';
 
+/** 仅为支持的局域网地址提供发现与权限建议。主进程仍通过 isIPv4 独立校验输入。 */
+export function isPrinterLanAddress(ip: string): boolean {
+  const parts = ip.split('.');
+  if (parts.length !== 4 || parts.some((v) => !/^(?:0|[1-9]\d{0,2})$/.test(v) || Number(v) > 255))
+    return false;
+  const [a, b] = parts.map(Number);
+  return (
+    a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31) || (a === 169 && b === 254)
+  );
+}
+
 export const serialKey = (serial: string) => serial.trim().toUpperCase();
 
 // 本机 Bambu Studio 的 Resources/printers/*.json。前缀只用于型号提示，匹配始终使用完整序列号。

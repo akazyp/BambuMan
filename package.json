@@ -1,7 +1,7 @@
 {
   "name": "bambuman",
   "productName": "BambuMan",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "3D 打印耗材管理工具，支持拓竹 AMS 自动同步",
   "main": "dist-electron/main.cjs",
@@ -29,7 +29,7 @@
     "test:ui:all": "node scripts/qa.mjs --all",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run check:licenses && npm run test:automation && npm run test:regression",
     "test": "npm run check && npm run build && npm run test:smoke",
-    "dist:mac": "electron-builder --mac --publish never",
+    "dist:mac": "xcrun swift native/dmg.swift && electron-builder --mac --publish never",
     "verify:mac": "node scripts/verify-mac.mjs"
   },
   "dependencies": {
@@ -92,6 +92,7 @@
       "category": "public.app-category.utilities",
       "icon": "build/icon.icns",
       "minimumSystemVersion": "13.0",
+      "defaultArch": "universal",
       "hardenedRuntime": true,
       "entitlements": "build/entitlements.mac.plist",
       "entitlementsInherit": "build/entitlements.mac.plist",
@@ -109,6 +110,24 @@
         }
       ],
       "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "background": "tmp/installer/window.png",
+      "iconSize": 108,
+      "iconTextSize": 14,
+      "contents": [
+        {
+          "x": 157,
+          "y": 178,
+          "type": "file"
+        },
+        {
+          "x": 563,
+          "y": 178,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
     },
     "electronLanguages": [
       "zh_CN",

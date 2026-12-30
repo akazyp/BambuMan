@@ -347,6 +347,8 @@ export interface UserData {
 
 export interface AppInfo {
   version: string;
+  /** 仅在系统提供“本地网络”设置时返回本次运行的应用名称，不能据此判断授权状态。 */
+  localNetworkApp?: string;
   dataDir: string;
   catalogBrands: number;
   catalogColors: number;

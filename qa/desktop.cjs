@@ -906,12 +906,9 @@ async function main() {
       assert.equal(qrLoaded, true, '二维码图片未完成渲染');
 
       // 确认「连不上？」详情折叠，避免露出局域网地址
-      const detailsOpen = await phoneDialog
-        .locator('details')
-        .first()
-        .evaluate((el) => el.open)
-        .catch(() => false);
-      assert.equal(detailsOpen, false, '「连不上？」默认应为折叠状态');
+      const help = phoneDialog.getByRole('button', { name: '连不上？', exact: true });
+      assert.equal(await help.getAttribute('aria-expanded'), 'false', '「连不上？」默认应为折叠状态');
+      assert.equal(await phoneDialog.getByLabel('局域网地址').count(), 0);
 
       // 双重遮罩二维码区域后截图（绝不截入二维码像素）
       const qrBox = qrImg.locator('..');

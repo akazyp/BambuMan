@@ -34,11 +34,12 @@ isolatedWindow(
     await shot('02-batch');
     await btn('确认移动').click();
     await p.getByRole('dialog').waitFor({ state: 'hidden' });
+    const moved = table.getByText('2号防潮箱', { exact: true });
+    await moved.nth(1).waitFor();
     assert.equal((await state()).spools.filter((r) => r.location === '2号防潮箱').length, 2);
     await btn('撤销').click();
-    await p.waitForFunction(
-      async () => !(await window.bambuApi.getState()).spools.some((r) => r.location === '2号防潮箱'),
-    );
+    await moved.first().waitFor({ state: 'detached' });
+    assert.equal((await state()).spools.filter((r) => r.location === '耗材货架').length, 4);
     await btn('选款入库').click();
     await p.locator('main h1').filter({ hasText: '品牌' }).waitFor();
     await nav('库存');

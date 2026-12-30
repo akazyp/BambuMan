@@ -349,6 +349,7 @@ export const ColorWallView: React.FC<ColorWallViewProps> = ({
             ))}
           </div>
           <h2 className="mt-9 text-2xl font-semibold">把第一卷耗材放上来</h2>
+          <p className="mt-2 text-[13px] text-dim">库存可离线使用，连接手机或打印机时才需要局域网。</p>
           <div className="mt-6 flex gap-2.5">
             <Button kind="primary" onClick={onGoToCatalog}>
               挑颜色入库

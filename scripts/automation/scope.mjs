@@ -11,7 +11,7 @@ const areas = [
     'tests/print.test.ts · tests/printer.test.ts · qa/background.cjs',
   ],
   [
-    /^(?:src\/mobile\/|mobile\.html|electron\/(?:companion|mobile|phone|scan|label|ocr)|native\/)/,
+    /^(?:src\/mobile\/|mobile\.html|electron\/(?:companion|mobile|phone|scan|label|ocr)|native\/(?!dmg\.swift$))/,
     '手机会话和识别',
     'tests/companion.test.ts · tests/mobile.test.ts · qa/phone.cjs',
   ],
@@ -28,7 +28,7 @@ const areas = [
   [/^src\/desktop\//, '桌面交互', 'qa/desktop.cjs · qa/interface.cjs'],
   [/^src\/shared\//, '共享规则与目录', 'tests/catalog.test.ts · tests/validation.test.ts'],
   [
-    /^(?:LICENSE|licenses\/|THIRD_PARTY|\.github\/workflows\/|package(?:-lock)?\.json|scripts\/|build\/)/,
+    /^(?:LICENSE|licenses\/|THIRD_PARTY|\.github\/workflows\/|package(?:-lock)?\.json|scripts\/|build\/|native\/dmg\.swift$)/,
     '许可、依赖与发布',
     'check:licenses · test:automation · check:public',
   ],

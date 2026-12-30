@@ -6,10 +6,44 @@ import { fixture, printer } from './fixture';
 import { ensureSelfSignedCert } from '../electron/tls';
 import { PrinterFleet } from '../electron/printerFleet';
 import { printerTls } from '../electron/printerTls';
+import { isLocalPrinterIp } from '../electron/printerDiscovery';
+import { isPrinterLanAddress } from '../src/shared/printers';
+import { userGuide } from '../src/shared/guidance';
 import { feedChoices, externalLabel } from '../src/shared/feeds';
 
 import { fakeKeychain } from './keychain';
 import type { PrinterVault } from '../electron/printerVault';
+
+test('配对引导只覆盖合法局域网地址，界面与主进程一致', () => {
+  for (const ip of ['10.0.0.2', '192.168.0.2', '172.16.1.1', '172.31.0.1', '169.254.1.2']) {
+    assert.ok(isPrinterLanAddress(ip) && isLocalPrinterIp(ip));
+  }
+  for (const ip of [
+    '',
+    '192.168.',
+    '192.168.1.999',
+    '010.0.0.1',
+    '127.0.0.1',
+    '172.15.0.1',
+    '172.32.0.1',
+    '192.0.2.1',
+    '::1',
+  ]) {
+    assert.ok(!isPrinterLanAddress(ip) && !isLocalPrinterIp(ip));
+  }
+});
+
+test('连接权限错误保留本地网络提示，不将认证、证书、端口或文件错误归为网络权限', () => {
+  for (const context of ['printer', 'companion']) {
+    for (const code of ['EPERM', 'EACCES', 'EHOSTUNREACH', 'ENETUNREACH']) {
+      assert.match(userGuide({ code }, context), /本地网络权限/);
+    }
+    assert.doesNotMatch(userGuide(new Error('访问码不正确，请重新填写'), context), /本地网络/);
+    assert.doesNotMatch(userGuide(new Error('请检查证书或改用电脑识别照片'), context), /本地网络/);
+  }
+  assert.match(userGuide({ code: 'EADDRINUSE' }, 'companion'), /端口/);
+  assert.match(userGuide({ code: 'EACCES' }, 'database'), /文件夹/);
+});
 
 async function broker(t: TestContext, vault?: PrinterVault) {
   const { dir, data } = fixture(t);

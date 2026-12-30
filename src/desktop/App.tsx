@@ -93,6 +93,8 @@ export default function App() {
   const [selectedSpecId, setSelectedSpecId] = useState<string | null>(null);
   const [selectedSpoolId, setSelectedSpoolId] = useState<string | null>(null);
   const [showPhoneModal, setShowPhoneModal] = useState(false);
+  const [phonePending, setPhonePending] = useState(false);
+  const [phoneError, setPhoneError] = useState<string | null>(null);
   const [showAddSpecModal, setShowAddSpecModal] = useState(false);
   const [editingSpec, setEditingSpec] = useState<FilamentSpec | null>(null);
   const [ocrScanId, setOcrScanId] = useState<string | undefined>(undefined);
@@ -580,19 +582,23 @@ export default function App() {
     }
   }, [pushToast, undoAction]);
 
-  const handleSwitchIp = useCallback(
-    async (ip: string) => {
-      if (!window.bambuApi) return;
-      try {
-        const next = await window.bambuApi.switchCompanionIp(ip);
-        setCompanionStatus(next);
-        pushToast(`已切换局域网地址为 ${ip}`, 'info');
-      } catch (err) {
-        pushToast(userGuide(err, 'companion'), 'warning');
-      }
-    },
-    [pushToast],
-  );
+  const connectPhone = async (ip?: string) => {
+    if (phonePending) return;
+    setPhonePending(true);
+    setPhoneError(null);
+    const api = window.bambuApi;
+    try {
+      if (!api) throw new Error('手机连接暂不可用，请重新打开应用');
+      const next = await (ip ? api.switchCompanionIp(ip) : api.startCompanion());
+      setCompanionStatus(next);
+    } catch (err) {
+      // 切换网卡可能已经终止旧会话。刷新失败也不能继续展示旧二维码。
+      setCompanionStatus((await api?.getCompanionStatus().catch(() => null)) ?? null);
+      setPhoneError(userGuide(err, 'companion'));
+    } finally {
+      setPhonePending(false);
+    }
+  };
 
   const handleChangeMode = useCallback(
     async (mode: ScanMode) => {
@@ -647,25 +653,25 @@ export default function App() {
 
   const handleConnectPrinter = useCallback(
     async (config: PrinterConfig) => {
-      if (!window.bambuApi) return false;
+      if (!window.bambuApi) return '打印机连接暂不可用，请重启应用后重试';
       try {
         const res = await window.bambuApi.connectPrinter(config);
-        if (res.connectionState === 'connected') {
-          setPrinterStatus(res);
-          setActiveNo(res.printerNo ?? 1);
+        // 配对失败的候选设备还没有写入设备列表，原因只属于这次提交。
+        if (res.connectionState !== 'connected') {
+          return userGuide(res.error || '未能连接，请核对打印机地址、序列号和访问码', 'printer');
         }
-        const nextDb = await window.bambuApi.getState();
-        setDb(nextDb);
-        if (res.connectionState === 'connected') {
-          pushToast('已连接拓竹打印机，正在读取 AMS 槽位', 'success');
-        } else if (res.error) {
-          pushToast(userGuide(res.error, 'printer'), 'warning');
-        }
-        return res.connectionState === 'connected';
+        setPrinterStatus(res);
+        setActiveNo(res.printerNo ?? 1);
+        pushToast('已连接拓竹打印机，正在读取 AMS 槽位', 'success');
       } catch (err) {
-        pushToast(userGuide(err, 'printer'), 'warning');
-        return false;
+        return userGuide(err, 'printer');
       }
+      try {
+        setDb(await window.bambuApi.getState());
+      } catch (err) {
+        pushToast(userGuide(err, 'database'), 'warning');
+      }
+      return null;
     },
     [pushToast, setPrinterStatus],
   );
@@ -888,13 +894,7 @@ export default function App() {
 
   const openPhoneModal = () => {
     setShowPhoneModal(true);
-    void window.bambuApi
-      ?.startCompanion()
-      .then(setCompanionStatus)
-      .catch((err) => {
-        void refreshCompanion();
-        pushToast(userGuide(err, 'companion'), 'warning');
-      });
+    void connectPhone();
   };
 
   const notifications = (
@@ -1117,6 +1117,7 @@ export default function App() {
           {activeTab === 'ams' && (
             <AmsView
               key={activeNo}
+              localNetworkApp={appInfo?.localNetworkApp}
               profiles={profiles}
               statuses={statuses}
               onSelectPrinter={setActiveNo}
@@ -1200,6 +1201,9 @@ export default function App() {
       {showPhoneModal && (
         <PhoneLinkModal
           status={companionStatus}
+          localNetworkApp={appInfo?.localNetworkApp}
+          pending={phonePending}
+          error={phoneError}
           settings={db.settings}
           specs={db.specs}
           scanLogs={db.scanLogs}
@@ -1215,7 +1219,7 @@ export default function App() {
               .catch((err) => pushToast(userGuide(err, 'companion'), 'warning'));
           }}
           onRefreshStatus={openPhoneModal}
-          onSwitchIp={(ip) => void handleSwitchIp(ip)}
+          onSwitchIp={(ip) => void connectPhone(ip)}
           onChangeMode={(mode) => void handleChangeMode(mode)}
           onUpdateSettings={(patch) => void handleUpdateSettings(patch)}
           onRecognizeDesktopPhoto={() => void handleRecognizeDesktopPhoto()}
