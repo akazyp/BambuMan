@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { isIPv4 } from 'node:net';
-import { serialKey } from '../src/shared/printers';
+import { isPrinterLanAddress, serialKey } from '../src/shared/printers';
 import type { PrinterIdentity } from '../src/shared/types';
 
 const target = 'urn:bambulab-com:device:3dprinter:1';
@@ -20,11 +20,7 @@ const search = Buffer.from(
 );
 
 export function isLocalPrinterIp(ip: string) {
-  if (!isIPv4(ip)) return false;
-  const [a, b] = ip.split('.').map(Number);
-  return (
-    a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31) || (a === 169 && b === 254)
-  );
+  return isIPv4(ip) && isPrinterLanAddress(ip);
 }
 
 export function parsePrinterIdentity(data: Buffer): PrinterIdentity | null {

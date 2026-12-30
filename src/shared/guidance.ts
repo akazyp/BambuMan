@@ -155,7 +155,7 @@ function fallbackForContext(context?: string): string {
     case 'tls':
       return '本地连接准备失败，请重启应用后再试';
     case 'printer':
-      return '连不上打印机，请检查打印机是否开机、与电脑在同一个 Wi-Fi 下，并在「系统设置 > 隐私与安全性 > 本地网络」允许本应用';
+      return '连不上打印机，请检查打印机是否开机、IP 地址是否正确，以及与电脑是否在同一局域网';
     case 'database':
       return '读取或保存耗材数据时出错，请重试，如果反复出现请重启应用并检查存储空间';
     default:
@@ -246,11 +246,12 @@ export function userGuide(err: unknown, context?: string): string {
     code === 'ENETDOWN' ||
     code === 'EHOSTDOWN' ||
     /\b(?:EHOSTUNREACH|ENETUNREACH|ENETDOWN|EHOSTDOWN|ERR_ADDRESS_UNREACHABLE)\b/i.test(combined) ||
-    (context === 'printer' && (code === 'EPERM' || /\bEPERM\b/i.test(combined)))
+    ((context === 'printer' || context === 'companion') && /\b(?:EPERM|EACCES)\b/i.test(combined))
   ) {
     if (context === 'printer') {
       return '无法访问打印机，请检查本地网络权限和打印机所在的网络。';
     }
+    if (context === 'companion') return '无法建立手机连接，请检查局域网和本地网络权限。';
     return '网络连不上，请确认设备在同一个 Wi-Fi 下，并在「系统设置 > 隐私与安全性 > 本地网络」允许本应用';
   }
 

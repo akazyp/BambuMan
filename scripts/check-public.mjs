@@ -9,7 +9,7 @@ const whitelist = [
   /^build\/(?:icon\.(?:cjs|png|icns)|entitlements\.mac\.plist)$/,
   /^licenses\/(?:npm|OpenFilamentDatabase|SpoolmanDB)\.txt$/,
   /^native\/[A-Za-z0-9_-]+\.swift$/,
-  /^qa\/(?:background|desktop|feeds|format|graphics|helpers|interface|learning|live|manual|palette|phone|quick|records|return-location|settings|storage|table|window)\.cjs$/,
+  /^qa\/(?:background|desktop|feeds|format|graphics|helpers|interface|learning|live|manual|onboarding|palette|phone|quick|records|return-location|settings|storage|table|window)\.cjs$/,
   /^(?:electron|src|tests|scripts)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:ts|tsx|cjs|mjs|css)$/,
   /^src\/(?:shared\/(?:openFilaments|bambuOfficialData)\.json|desktop\/assets\/icon\.png)$/,
 ];

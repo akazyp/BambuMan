@@ -253,6 +253,12 @@ function registerIpcHandlers(): void {
     database.notice = undefined;
     return {
       version: app.getVersion(),
+      localNetworkApp:
+        process.platform === 'darwin' && parseInt(process.getSystemVersion(), 10) >= 15
+          ? development
+            ? 'BambuMan 开发版'
+            : 'BambuMan'
+          : undefined,
       dataDir: app.getPath('userData'),
       catalogBrands: new Set(BUILTIN_SPECS.map((s) => s.brandId)).size,
       catalogColors: BUILTIN_SPECS.length,

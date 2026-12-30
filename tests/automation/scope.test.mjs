@@ -27,6 +27,13 @@ test('自动审查只允许文档省略验收条件，并检查更名前的路�
   assert.equal(result('## Expected behavior\nStocks stay unchanged\n## Tests\nnpm test').reason, undefined);
 });
 
+test('安装窗口归入发布检查，Vision 仍归入识别检查', () => {
+  const installer = result(filled, [{ filename: 'native/dmg.swift' }]);
+  assert.ok(installer.conclusions.has('许可、依赖与发布'));
+  assert.ok(!installer.conclusions.has('手机会话和识别'));
+  assert.ok(result(filled, [{ filename: 'native/ocr.swift' }]).conclusions.has('手机会话和识别'));
+});
+
 test('审查摘要列出相关检查和位置，不呈现外部提交中的原始 Markdown、路径注入或代码', () => {
   const review = result(filled);
   const output = scopeSummary(
