@@ -8,7 +8,11 @@ module.exports = async ({ phonePage: m, desktopPage: d, takeShot, getDesktopStat
     page.on('pageerror', (e) => errors.push(e.message));
   }
   const btn = (p, name) => p.getByRole('button', { name, exact: typeof name === 'string' });
-  const nav = (name) => btn(d.locator('aside nav'), name).click();
+  const nav = async (name) => {
+    const tab = btn(d.locator('aside nav'), name);
+    await tab.click();
+    await tab.and(d.locator('[aria-current="page"]')).waitFor();
+  };
   const shot = async (p, name) => {
     await p.evaluate(() =>
       Promise.allSettled(
@@ -48,10 +52,11 @@ module.exports = async ({ phonePage: m, desktopPage: d, takeShot, getDesktopStat
   });
   await d.reload();
   await nav('收纳');
-  await d
-    .locator('[data-location="1号防潮箱"] button[draggable=true]')
-    .dragTo(d.locator('[data-feed="AMS 槽位 2"]'));
+  const feed = d.locator(`[data-feed="${slot}"]`);
+  await d.locator('[data-location="1号防潮箱"] button[draggable=true]').dragTo(feed);
   await check('10200', slot, box);
+  // 写入和收纳页重绘是两步，先确认目标槽位出现了这卷料再切到打印机。
+  await btn(feed, /红色.*在机/).waitFor();
   await nav('打印机');
   await btn(d, /AMS 槽位 2 红色/).click();
   const home = d.getByLabel('下机放回', { exact: true });
