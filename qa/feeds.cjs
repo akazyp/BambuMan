@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { installMainProcessMocks, queueOpenDialog } = require('./helpers.cjs');
+const { dragSpool, installMainProcessMocks, queueOpenDialog } = require('./helpers.cjs');
 module.exports = async ({
   phonePage: m,
   desktopPage: d,
@@ -111,7 +111,7 @@ module.exports = async ({
   assert.equal(await d.locator('[data-feed] [draggable=true]').count(), 1);
   await btn(d, '全部').click();
   await shot(d, '03-收纳');
-  await d.locator('[data-feed^=外挂] button').dragTo(d.locator('[data-location="2号防潮箱"]'));
+  await dragSpool(d, d.locator('[data-feed^=外挂] button'), d.locator('[data-location="2号防潮箱"]'));
   await wait('drag', (s) => s.spools.find((x) => x.id === mounted.id).location === '2号防潮箱');
   await btn(d, '撤销').last().click();
   await wait('undo', (s) => s.spools.some((x) => x.externalFeed));

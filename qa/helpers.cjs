@@ -741,7 +741,37 @@ async function setPhoneViewport(page, width, height) {
   );
 }
 
+// 目标依赖 dragover 才能接收投放。按 Playwright 的拖放指引，在目标上移动两次再松手。
+async function dragSpool(page, source, target) {
+  await page.bringToFront();
+  await source.hover();
+  const events = await target.evaluateHandle((el) => {
+    const seen = { dragover: false, drop: false };
+    for (const type of Object.keys(seen)) {
+      el.addEventListener(type, (event) => (seen[type] = event.isTrusted), { once: true });
+    }
+    return seen;
+  });
+  try {
+    await page.mouse.down();
+    try {
+      await target.hover();
+      await target.hover();
+    } finally {
+      await page.mouse.up();
+    }
+    assert.deepEqual(
+      await events.jsonValue(),
+      { dragover: true, drop: true },
+      '目标未收到完整的原生拖放事件',
+    );
+  } finally {
+    await events.dispose();
+  }
+}
+
 module.exports = {
+  dragSpool,
   setPhoneViewport,
   assertFriendlyChineseError,
   buildColoredThreeMf,

@@ -1,6 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { setTimeout: delay } = require('node:timers/promises');
+const { dragSpool } = require('./helpers.cjs');
 
 module.exports = async ({ phonePage: m, desktopPage: d, takeShot, getDesktopState, assertNoOverflow }) => {
   const errors = [];
@@ -62,7 +63,7 @@ module.exports = async ({ phonePage: m, desktopPage: d, takeShot, getDesktopStat
   await nav('收纳');
   const feed = d.locator(`[data-feed="${slot}"]`);
   const source = d.locator('[data-location="1号防潮箱"] button[draggable=true]');
-  await source.dragTo(feed);
+  await dragSpool(d, source, feed);
   await check('10200', slot, box);
   // 写入和收纳页重绘是两步，先确认目标槽位出现了这卷料再切到打印机。
   await btn(feed, /红色.*在机/).waitFor();
